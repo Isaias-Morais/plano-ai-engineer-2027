@@ -1,0 +1,14 @@
+# Dados pessoais e backups locais
+dados_progresso.json
+dados_progresso.json.tmp
+backup_*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Ambiente e sistema operacional
+.env
+.DS_Store
+Thumbs.db

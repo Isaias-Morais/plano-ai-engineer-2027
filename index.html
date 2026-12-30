@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plano 2027 — AI Engineer</title>
+  <meta name="theme-color" id="metaThemeColor" content="#0f172a">
+  <meta name="description" content="Painel pessoal offline de estudos para AI Engineer 2027 (400h, 7 trilhas, projetos P0–P4 e matriz 25×4).">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI Eng 2027">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #cbd5e1;
+      --sidebar-active: #1e3a8a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --code-bg: #f1f5f9;
+      --code-border: #cbd5e1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --sidebar-bg: #070b14;
+      --sidebar-text: #94a3b8;
+      --sidebar-active: #1e3a8a;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --code-bg: #1e293b;
+      --code-border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .brand {
+      padding: 6px 10px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      margin-bottom: 14px;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.08s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-ico {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .sidebar-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .mini-btn.install {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .mini-btn.install:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .mini-btn.danger:hover {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+
+    .save-status {
+      font-size: 11px;
+      color: #64748b;
+      padding: 4px 6px 0;
+      text-align: center;
+    }
+
+    /* Main */
+    .main {
+      padding: 24px 28px 40px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar p {
+      margin: 2px 0 0;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid #38bdf8;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .hero h3 {
+      margin: 4px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #dbeafe;
+      max-width: 820px;
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid .card,
+    .grid-2 .card,
+    .grid-3 .card {
+      margin-bottom: 0;
+    }
+
+    .card h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin: -6px 0 10px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress>span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .progress.emerald>span {
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+
+    .progress.violet>span {
+      background: linear-gradient(90deg, #6d28d9, #a78bfa);
+    }
+
+    .progress.amber>span {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .b-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .b-green {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .b-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .b-violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .b-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .b-red {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    .b-slate {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Timeline dates */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tl-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .tl-item.warn {
+      border-top-color: var(--amber);
+    }
+
+    .tl-item.red {
+      border-top-color: var(--danger);
+    }
+
+    .tl-item.green {
+      border-top-color: var(--emerald);
+    }
+
+    .tl-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tl-desc {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .input,
+    select,
+    textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(59, 130, 246, 0.35);
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      margin-left: auto;
+      min-width: 240px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: var(--surface-2);
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ctr {
+      text-align: center;
+    }
+
+    /* Check rows */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+
+    .check-item:hover {
+      border-color: var(--primary);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done .ci-text {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+
+    .ci-text {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    /* Track header */
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .track-head {
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-id {
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: #1e3a8a;
+    }
+
+    .pill-id.emerald {
+      background: #047857;
+    }
+
+    .pill-id.indigo {
+      background: #4338ca;
+    }
+
+    .pill-id.violet {
+      background: #6d28d9;
+    }
+
+    .pill-id.slate {
+      background: #334155;
+    }
+
+    .track-body {
+      padding: 15px 18px;
+    }
+
+    .track-cols {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+    }
+
+    /* Project expandable card */
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .proj-head {
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .proj-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proj-body {
+      padding: 16px 18px;
+      display: none;
+    }
+
+    .proj-card.open .proj-body {
+      display: block;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .kv-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.8px;
+    }
+
+    .kv-box strong.lbl {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /* Gantt */
+    .gantt-cell {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 3px !important;
+      border-radius: 4px;
+    }
+
+    .g-f1 {
+      background: rgba(37, 99, 235, 0.22);
+      color: #60a5fa;
+    }
+
+    .g-f2 {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+    }
+
+    .g-f3 {
+      background: rgba(99, 102, 241, 0.24);
+      color: #a5b4fc;
+    }
+
+    .g-f4 {
+      background: rgba(139, 92, 246, 0.24);
+      color: #c4b5fd;
+    }
+
+    .g-f5 {
+      background: rgba(14, 165, 233, 0.22);
+      color: #38bdf8;
+    }
+
+    html[data-theme="light"] .g-f1 {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    html[data-theme="light"] .g-f2 {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    html[data-theme="light"] .g-f3 {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    html[data-theme="light"] .g-f4 {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    html[data-theme="light"] .g-f5 {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    /* Callout */
+    .callout {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Form row */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 140px 140px 90px 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+    }
+
+    .crit-detail {
+      background: var(--surface-2);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      font-size: 12.2px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        flex-direction: column;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        width: auto;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .track-cols,
+      .proj-grid,
+      .grid-2,
+      .grid-3,
+      .form-grid,
+      .crit-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+
+      .sidebar,
+      .toolbar,
+      .btn,
+      .btn-ghost,
+      .mini-btn {
+        display: none !important;
+      }
+
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-panel {
+        display: block !important;
+        page-break-after: always;
+      }
+
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .card,
+      .track-card,
+      .proj-card {
+        box-shadow: none;
+        border-color: #cbd5e1;
+        break-inside: avoid;
+      }
+
+      .proj-body {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-tag">Formação 2027</div>
+        <h1>AI Engineer</h1>
+        <p>Painel pessoal offline · 400h</p>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-tab="overview"><span class="nav-ico">◈</span> Visão Geral</button>
+        <button class="nav-btn" data-tab="tracks"><span class="nav-ico">▤</span> Trilhas &amp; Cursos</button>
+        <button class="nav-btn" data-tab="schedule"><span class="nav-ico">◷</span> Cronograma &amp; Rotina</button>
+        <button class="nav-btn" data-tab="projects"><span class="nav-ico">⬡</span> Projetos (P0–P4)</button>
+        <button class="nav-btn" data-tab="interviews"><span class="nav-ico">◎</span> Entrevistas &amp; iFood</button>
+        <button class="nav-btn" data-tab="mastery"><span class="nav-ico">✓</span> Domínio (25×4)</button>
+        <button class="nav-btn" data-tab="tracker"><span class="nav-ico">✎</span> Registro &amp; KPIs</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="mini-btn install" id="btnInstallPwa" style="display:none">⬇ Instalar como App (PWA)</button>
+        <button class="mini-btn" id="btnSyncNow" style="display:none">↻ Sincronizar agora</button>
+        <button class="mini-btn" id="btnTheme">◐ Alternar Claro / Escuro</button>
+        <button class="mini-btn" id="btnExport">↓ Exportar Backup (.json)</button>
+        <button class="mini-btn" id="btnImport">↑ Importar Backup (.json)</button>
+        <input type="file" id="fileImport" accept="application/json" style="display:none">
+        <button class="mini-btn" onclick="window.print()">⎙ Imprimir / Salvar PDF</button>
+        <button class="mini-btn danger" id="btnReset">↺ Limpar progresso</button>
+        <div class="save-status" id="saveStatus">Salvo automaticamente no navegador</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- ==================== TAB 1: VISÃO GERAL ==================== -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="hero">
+          <div class="hero-tag">Alvo 2027 · Referência: Programa GenAI iFood · Plano B: Backend Python Jr</div>
+          <h3>Seu Quartel-General de Estudos — AI Engineer 2027</h3>
+          <p>Tudo que você precisa acompanhar em um único arquivo local: <strong>7 trilhas progressivas</strong>, cursos
+            gratuitos verificados (Google Skills, AWS, local e Colab/Kaggle T4×2), <strong>LangGraph</strong> como
+            framework único, RAG <strong><code>pgvector</code> → LangChain</strong>, <strong>MLflow só no P1</strong>,
+            projetos <strong>P0–P4 (+V1)</strong> e acompanhamento salvo automaticamente no seu PC.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">Trilhas &amp; Cursos</div>
+            <div class="kpi-value" id="kpiTracksPct">0%</div>
+            <div class="progress"><span id="kpiTracksBar" style="width:0%"></span></div>
+            <div class="kpi-meta" id="kpiTracksMeta">0 / 0 itens marcados</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Projetos (P0–P4)</div>
+            <div class="kpi-value" id="kpiProjVal">0 / 5</div>
+            <div class="progress emerald"><span id="kpiProjBar" style="width:0%"></span></div>
+            <div class="kpi-meta" id="kpiProjMeta">0 DoD atingidos</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Domínio (N1–N4)</div>
+            <div class="kpi-value" id="kpiMastPct">0%</div>
+            <div class="progress violet"><span id="kpiMastBar" style="width:0%"></span></div>
+            <div class="kpi-meta" id="kpiMastMeta">0 / 100 checkboxes</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Horas Registradas</div>
+            <div class="kpi-value" id="kpiHoursVal">0h</div>
+            <div class="progress amber"><span id="kpiHoursBar" style="width:0%"></span></div>
+            <div class="kpi-meta" id="kpiHoursMeta">Meta anual: 400h (faixa 350–450h)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Datas Críticas de 2027 <span class="badge b-amber">Domingo sempre 100% livre</span></h4>
+          <div class="timeline">
+            <div class="tl-item red">
+              <div class="tl-date">12/01 – 28/02</div>
+              <div class="tl-desc">Provas Estácio (AV/AVS) · Modo M1 (~4h/sem prog.)</div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">12/03 (sex)</div>
+              <div class="tl-desc">Compromisso presencial em Serra/ES · 0h estudo</div>
+            </div>
+            <div class="tl-item warn">
+              <div class="tl-date">13/03 (sáb)</div>
+              <div class="tl-desc">Encerramento do semestre + comprovantes</div>
+            </div>
+            <div class="tl-item warn">
+              <div class="tl-date">03/04 (sáb)</div>
+              <div class="tl-desc">Mudança para Alagoas · Rampa leve M3</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">19/05 (qua)</div>
+              <div class="tl-desc">Prazo MEC (Decreto 12.456 + Port. 378/506)</div>
+            </div>
+            <div class="tl-item green">
+              <div class="tl-date">~Ago – Set</div>
+              <div class="tl-desc">Portfólio mín. pronto (P0+P1+P2v1) · AI Eng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>iFood GenAI (AI Engineer) <span class="badge b-green">Publicado × Plano</span></h4>
+            <p class="card-sub">Sem inventar requisitos — datas de inscrição variam por edição.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Publicado</th>
+                    <th>Nosso plano</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Trilha</strong></td>
+                    <td>AI Engineer: modelos, pipelines, LLMs</td>
+                    <td>80% eng. aplicada + 20% ML/DL/LoRA</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Formatura</strong></td>
+                    <td>jul/2027 – jan/2029 (Estágio)</td>
+                    <td>Estácio EAD <span class="badge b-green">Elegível</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Carga/Bolsa</strong></td>
+                    <td>30h/sem remoto · R$ 5.200 (últ. ed.)</td>
+                    <td>Atenção Lei 11.788/2008 + Plano B CLT/PJ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Portfólio</strong></td>
+                    <td>GitHub ML/IA, HF, Kaggle, artigos</td>
+                    <td>P0–P4 no GitHub + V1 opcional</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Etapas</strong></td>
+                    <td>Entrev. IA → Desafio → TA → Case</td>
+                    <td>Pitch 60–120s, DSA/SQL s/ IA, STAR</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Estratégia de Custo Zero / Mínimo <span class="badge b-blue">Verificado 30/12/2026</span></h4>
+            <p class="card-sub">Estude primeiro local/Colab/Kaggle — nuvem só para labs guiados e 1 deploy.</p>
+            <ul style="margin:0; padding-left:18px; font-size:12.8px; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>100% Local (R$ 0):</strong> Docker (<code>pgvector:pg16</code>), <strong>Ollama</strong> (LLMs
+                quantizados), <strong>MLflow local</strong>, Python/<code>pytest</code>/<code>sklearn</code>.</li>
+              <li><strong>GPU Grátis:</strong> <strong>Kaggle T4 × 2</strong> (~30h/sem; P100 aposentada em set/26) e
+                <strong>Colab Free</strong> (T4 dinâmica) para PyTorch e 1 exp. LoRA.</li>
+              <li><strong>APIs Grátis:</strong> Google AI Studio (Flash/Flash-Lite; <em>sem dados sensíveis</em>) e Groq
+                (LPU limitada).</li>
+              <li><strong>Estácio Pack:</strong> <strong>GitHub Student Pack</strong> (Copilot, 3.000 min Actions,
+                Codespaces).</li>
+              <li><strong>Google Cloud:</strong> <code>skills.google</code> (35 créd./mês + 200/ano est.) e Cloud Run
+                Always Free (<code>--min-instances=0</code> + Budget Alert US$ 1–5).</li>
+              <li><strong>AWS:</strong> Skill Builder grátis, <strong>AWS Educate</strong> (sem cartão) e Free Tier (até
+                <strong>US$ 200</strong>/6 meses — ative <em>Zero Spend Budget</em>!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Resumo das 7 Trilhas (Clique para filtrar) <span class="badge b-slate">Total: 400h</span></h4>
+          <div class="grid-3" id="overviewTrackBars"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TRILHAS & CURSOS ==================== -->
+      <section class="tab-panel" id="tab-tracks">
+        <div class="topbar">
+          <div>
+            <h2>Trilhas de Estudo &amp; Cursos Gratuitos</h2>
+            <p>Marque os tópicos e cursos conforme concluir — lembre: assistir aula não fecha domínio (comprove na aba
+              Domínio).</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div id="trackFilterChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          <input type="text" id="trackSearch" class="input search-input"
+            placeholder="Buscar tópico, curso ou ferramenta...">
+        </div>
+        <div id="tracksContainer"></div>
+      </section>
+
+      <!-- ==================== TAB 3: CRONOGRAMA & ROTINA ==================== -->
+      <section class="tab-panel" id="tab-schedule">
+        <div class="topbar">
+          <div>
+            <h2>Cronograma Mensal, Gantt &amp; Rotina Semanal</h2>
+            <p>400h distribuídas em 5 fases sobrepostas. Preencha suas <strong>horas reais</strong> por mês para
+              acompanhar o ritmo.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Roadmap Visual das 5 Fases (2027)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fase</th>
+                  <th>Jan</th>
+                  <th>Fev</th>
+                  <th>Mar</th>
+                  <th>Abr</th>
+                  <th>Mai</th>
+                  <th>Jun</th>
+                  <th>Jul</th>
+                  <th>Ago</th>
+                  <th>Set</th>
+                  <th>Out</th>
+                  <th>Nov</th>
+                  <th>Dez</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>F1 · Fundamentos</strong></td>
+                  <td class="gantt-cell g-f1">P0</td>
+                  <td class="gantt-cell g-f1">P0</td>
+                  <td class="gantt-cell g-f1">P0✓</td>
+                  <td class="gantt-cell g-f1">Mat</td>
+                  <td class="gantt-cell g-f1">·</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><strong>F2 · ML &amp; Deep Learning</strong></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="gantt-cell g-f2">Mat</td>
+                  <td class="gantt-cell g-f2">P1</td>
+                  <td class="gantt-cell g-f2">P1✓</td>
+                  <td class="gantt-cell g-f2">PT</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><strong>F3 · LLMs, GenAI &amp; RAG</strong></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="gantt-cell g-f3">LLM</td>
+                  <td class="gantt-cell g-f3">P2</td>
+                  <td class="gantt-cell g-f3">P2v1</td>
+                  <td class="gantt-cell g-f3">P2✓</td>
+                  <td class="gantt-cell g-f3">LoRA</td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><strong>F4 · Agentes (LangGraph)</strong></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="gantt-cell g-f4">BP</td>
+                  <td class="gantt-cell g-f4">P3</td>
+                  <td class="gantt-cell g-f4">P3✓</td>
+                  <td class="gantt-cell g-f4">·</td>
+                </tr>
+                <tr>
+                  <td><strong>F5 · Produção &amp; Carreira</strong></td>
+                  <td></td>
+                  <td class="gantt-cell g-f5">CV</td>
+                  <td class="gantt-cell g-f5">·</td>
+                  <td></td>
+                  <td class="gantt-cell g-f5">PB</td>
+                  <td class="gantt-cell g-f5">·</td>
+                  <td class="gantt-cell g-f5">·</td>
+                  <td class="gantt-cell g-f5">Port</td>
+                  <td class="gantt-cell g-f5">AI</td>
+                  <td class="gantt-cell g-f5">AI</td>
+                  <td class="gantt-cell g-f5">P4</td>
+                  <td class="gantt-cell g-f5">P4✓</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Cronograma Mensal (Jan–Dez/2027) <span class="badge b-blue" id="monthlySumBadge">Planejado: 400h · Real:
+              0h</span></h4>
+          <div class="table-wrap">
+            <table id="monthlyTable">
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Modo</th>
+                  <th class="num-col">T1</th>
+                  <th class="num-col">T2</th>
+                  <th class="num-col">T3</th>
+                  <th class="num-col">T4</th>
+                  <th class="num-col">T5</th>
+                  <th class="num-col">T6</th>
+                  <th class="num-col">T7</th>
+                  <th class="num-col">Carr.</th>
+                  <th class="num-col">Plan.</th>
+                  <th class="ctr">Real (h)</th>
+                  <th style="min-width:95px">Progresso</th>
+                  <th>Metas / Marcos</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Distribuição Semanal (Blocos Relativos)</h4>
+            <div class="toolbar" style="margin-bottom:10px;">
+              <button class="chip active" data-mode="m1">M1 Provas (4h)</button>
+              <button class="chip" data-mode="m3">M3 Mudança (4h30)</button>
+              <button class="chip" data-mode="m4">M4 Cruzeiro (8–12h)</button>
+            </div>
+            <div id="weeklyModeBox"></div>
+          </div>
+          <div class="card">
+            <h4>Ciclo de 8 Passos &amp; Sinergia Estácio</h4>
+            <ul style="margin:0 0 12px; padding-left:18px; font-size:12.6px;">
+              <li><strong>Ter (2h15):</strong> (1) Conceito → (2) Teoria → (3) Implementar pequeno s/ libs altas <em>(IA
+                  desligada)</em>.</li>
+              <li><strong>Qui (2h00):</strong> (4) Problema real → início (5) Projeto.</li>
+              <li><strong>Sex (1h30):</strong> (7) Revisão em voz alta → (8) Exercícios DSA/SQL/evals <em>(IA
+                  desligada)</em>.</li>
+              <li><strong>Sáb (4h15):</strong> (5) Projeto c/ testes → (6) Documentar (ADR/README) → Check.</li>
+            </ul>
+            <div class="callout emerald" style="margin:0; font-size:12.2px;">
+              <strong>Sinergia Estácio (trilha separada):</strong> Estatística → T2 · Cálculo/Álg. Linear → T1/T2 ·
+              ED/Algoritmos → T1 · Banco de Dados → T1/T5 · Eng. SW/Testes/SO/Redes → P0/P4. Lembre da trava <strong>AV
+                ≥ 4,0</strong> para somar simulado (+2,0).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PROJETOS ==================== -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="topbar">
+          <div>
+            <h2>Projetos Práticos &amp; Portfólio (P0–P4 + V1 Opcional)</h2>
+            <p>Clique em um projeto para abrir os 9 itens completos, atualizar status, horas reais, link do GitHub e
+              marcar o DoD.</p>
+          </div>
+        </div>
+        <div id="projectsContainer"></div>
+      </section>
+
+      <!-- ==================== TAB 5: ENTREVISTAS & IFOOD ==================== -->
+      <section class="tab-panel" id="tab-interviews">
+        <div class="topbar">
+          <div>
+            <h2>Preparação para Processos Seletivos &amp; iFood GenAI</h2>
+            <p>10 pilares contínuos, fontes gratuitas da Trilha 8, roteiro STAR e checklists de prontidão 8/8 e 10/10.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Roteiro STAR — Reprovação no iFood GenAI <span class="badge b-blue">Etapa comportamental</span></h4>
+            <p style="font-size:12.8px; margin:0 0 8px;"><strong>S:</strong> Me candidatei ao GenAI (AI Engineer) para
+              validar meu nível real frente a um time grande de IA.<br>
+              <strong>T:</strong> Não avancei; precisava diagnosticar objetivamente as lacunas.<br>
+              <strong>A:</strong> Auditei testes/Docker/CI, ML com eval, RAG mensurado e agentes seguros — executei 2027
+              inteiro com projetos, ADRs e prática sem muleta de IA.<br>
+              <strong>R:</strong> Chego hoje com P0–P4 no ar e trade-offs provados com números. Aquela reprovação foi
+              meu melhor filtro.
+            </p>
+            <label style="font-size:11px; font-weight:700; color:var(--text-soft); text-transform:uppercase;">Suas
+              anotações STAR pessoais (salvo automático):</label>
+            <textarea id="starNotes" rows="4" style="width:100%; margin-top:4px;"
+              placeholder="Escreva aqui suas histórias reais: desafio técnico, erro aprendido, trabalho em equipe e versão final do pitch iFood..."></textarea>
+          </div>
+
+          <div class="card">
+            <h4>Entrevista Automatizada por IA &amp; Checklists <span class="badge b-amber">Etapa publicada</span></h4>
+            <ul style="margin:0 0 12px; padding-left:18px; font-size:12.6px;">
+              <li>Respostas diretas de <strong>60–120s</strong>: <em>Contexto → Ação técnica → Resultado mensurável →
+                  Trade-off</em>.</li>
+              <li>Esqueceu nome de lib? Explique o <strong>conceito e o porquê</strong> sem travar.</li>
+              <li>Tenha sempre <strong>1 número real</strong> pronto (ex.: <code>EXPLAIN</code> em 50k linhas,
+                <code>recall@3</code> no RAG, 15+ cenários LangGraph).</li>
+            </ul>
+            <h4 style="font-size:13.5px; margin-bottom:6px;">Prontidão: 8/8 Plano B &amp; 10/10 AI Engineer</h4>
+            <div class="check-list" id="readinessChecklist"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Os 10 Pilares Paralelos (Progressão Q1–Q4)</h4>
+          <div class="table-wrap" id="pillarsTableWrap"></div>
+        </div>
+
+        <div class="card">
+          <h4>Fontes Gratuitas — Trilha 8 (Entrevistas)</h4>
+          <div class="check-list" id="interviewSourcesList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: DOMÍNIO ==================== -->
+      <section class="tab-panel" id="tab-mastery">
+        <div class="topbar">
+          <div>
+            <h2>Matriz de Domínio — 25 Competências × 4 Níveis (100 Checks)</h2>
+            <p><strong>Regra:</strong> assistir curso ou copiar IA <em>não conta</em>. Clique em "Critérios" para ver a
+              evidência exigida em N1–N4.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div id="masteryFilterChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          <span class="badge b-violet" id="masteryCounterBadge"
+            style="margin-left:auto; font-size:12px; padding:5px 10px;">0 / 100 checkboxes</span>
+        </div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trilha</th>
+                  <th>Competência</th>
+                  <th class="ctr">N1</th>
+                  <th class="ctr">N2</th>
+                  <th class="ctr">N3</th>
+                  <th class="ctr">N4</th>
+                  <th>Evidência (PR, teste, ADR, data)</th>
+                  <th class="ctr">Ver</th>
+                </tr>
+              </thead>
+              <tbody id="masteryTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: REGISTRO & KPIS ==================== -->
+      <section class="tab-panel" id="tab-tracker">
+        <div class="topbar">
+          <div>
+            <h2>Registro Semanal, Autodiagnóstico &amp; KPIs</h2>
+            <p>Lance suas sessões de estudo (soma direto no card de horas!) e acompanhe suas metas numéricas de 2027.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Lançar Sessão de Estudo <span class="badge b-green" id="logTotalBadge">Total lançado: 0h</span></h4>
+          <form id="logForm" class="form-grid">
+            <div class="field"><label>Data</label><input type="date" id="logDate" required></div>
+            <div class="field">
+              <label>Trilha / Projeto</label>
+              <select id="logTrack">
+                <option value="T1 / P0">T1 / P0</option>
+                <option value="T2 / P1">T2 / P1</option>
+                <option value="T3 (DL)">T3 (DL)</option>
+                <option value="T4 (LLMs)">T4 (LLMs)</option>
+                <option value="T5 / P2">T5 / P2</option>
+                <option value="T6 / P3">T6 / P3</option>
+                <option value="T7 / P4">T7 / P4</option>
+                <option value="V1 Vitrine">V1 Vitrine</option>
+                <option value="Carreira/DSA">Carreira / DSA</option>
+                <option value="Estácio (sep.)">Estácio (sep.)</option>
+              </select>
+            </div>
+            <div class="field"><label>Horas</label><input type="number" id="logHours" step="0.25" min="0.25" max="12"
+                value="1.5" required></div>
+            <div class="field"><label>O que estudou / entregou</label><input type="text" id="logNote"
+                placeholder="Ex.: Fixtures pytest com rollback no Motoboy" required></div>
+            <button type="submit" class="btn">+ Adicionar</button>
+          </form>
+          <label
+            style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; margin-bottom:10px; cursor:pointer;">
+            <input type="checkbox" id="logNoAI" checked style="accent-color:var(--emerald);"> Feito <strong>sem IA
+              geradora de código</strong> (fundamento autônomo)
+          </label>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Frente</th>
+                  <th class="num-col">Horas</th>
+                  <th class="ctr">Sem IA?</th>
+                  <th>Resumo</th>
+                  <th class="ctr">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="logTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Autodiagnóstico da Semana 1 (60 min, SEM IA)</h4>
+            <p class="card-sub">Faça antes de abrir qualquer curso em jan/2027.</p>
+            <div class="check-list" id="selfDiagList"></div>
+          </div>
+          <div class="card">
+            <h4>Indicadores de Evolução (KPIs 2027)</h4>
+            <p class="card-sub">Atualize seus valores reais para acompanhar cada meta.</p>
+            <div class="table-wrap" id="kpisTableWrap"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "plano_ai_engineer_2027_v1";
+
+    const TRACKS = [
+      {
+        id: "T1", name: "Python Avançado & Engenharia de Software", hours: 66, pct: 16.5, priority: "Alta (Base)", color: "",
+        keep: "Python básico, POO básica, FastAPI básico, SQLAlchemy 2.0 CRUD, PostgreSQL básico, Pydantic básico, REST básico, Git básico e deploy inicial.",
+        cut: "DDD completo, Clean Arch dogmática, 23 padrões GoF, LeetCode Hard/DP 2D, Django.",
+        topics: [
+          ["Python avançado, typing, ruff/mypy", "P+E"],
+          ["POO & SOLID (SRP/DIP)", "P+E"],
+          ["Clean Code (deep modules)", "C+P"],
+          ["DSA & Complexidade Big O (sem IA)", "I+E"],
+          ["asyncio, FastAPI avançado & Pydantic v2", "P+E"],
+          ["SQL/Postgres (JOIN, CTE, window, EXPLAIN)", "P+E"],
+          ["SQLAlchemy (N+1/async) & Alembic", "P+E"],
+          ["pytest (unit., integração & fixtures)", "P+E"],
+          ["Git PRs pequenos & commits semânticos", "P"],
+          ["Arquitetura (ADRs, C4) & 4 Design Patterns", "C+P+E"]
+        ],
+        courses: [
+          { id: "c1_1", badge: "Grátis", bCls: "b-green", name: "Refactoring.Guru — Design Patterns", url: "https://refactoring.guru/design-patterns", mods: "OOP/SOLID + Strategy, Factory Method, Adapter, Decorator e Facade (Python)." },
+          { id: "c1_2", badge: "Doc Oficial", bCls: "b-slate", name: "SQLAlchemy 2.0 Async + FastAPI + Pytest", url: "https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html", mods: "create_async_engine, selectinload, MissingGreenlet; FastAPI Async/Dependencies/Testing; pytest-asyncio + httpx + ruff/mypy." },
+          { id: "c1_3", badge: "Doc Oficial", bCls: "b-slate", name: "PostgreSQL + Alembic + Use The Index, Luke!", url: "https://www.postgresql.org/docs/current/tutorial-window.html", mods: "Cap. 3.5 (Window Functions), Cap. 11 (Indexes), Cap. 13 (MVCC), Cap. 14 (EXPLAIN) + Alembic revisão manual." },
+          { id: "c1_4", badge: "Grátis MIT", bCls: "b-amber", name: "The Missing Semester (MIT)", url: "https://missing.csail.mit.edu/", mods: "The Shell, Shell Tools, Command-line Environment (processos/SSH) e Version Control (Git DAG/rebase/reflog)." },
+          { id: "c1_5", badge: "Padrões", bCls: "b-slate", name: "OWASP API (2023) · ADRs · C4 model", url: "https://api-security.owasp.org/editions/2023/en/", mods: "OWASP API1–API8 (BOLA, Auth, mass assignment), ADR Michael Nygard (5 seções) e C4 Contexto + Contêiner." }
+        ]
+      },
+      {
+        id: "T2", name: "Matemática Aplicada & Fundamentos de ML", hours: 64, pct: 16.0, priority: "Alta (Base IA)", color: "emerald",
+        keep: "Sinergia direta com Estatística/Cálculo/Álgebra da Estácio (não repetir vídeo fora).",
+        cut: "Provas formais, integrais múltiplas, SVD/QR manual, KKT/Lagrange, tuning Kaggle pesado.",
+        topics: [
+          ["Álgebra linear (vetores, matrizes, dot, L2, cosseno)", "I+E"],
+          ["Estatística & Probabilidade (Bayes, softmax)", "P/I+E"],
+          ["Funções, derivadas & regra da cadeia (visual)", "C+E"],
+          ["Gradiente descendente (1D no NumPy)", "I+E"],
+          ["Supervisionado vs. não supervisionado", "E"],
+          ["Regressão & Classificação", "P+E"],
+          ["Árvores de decisão & Random Forest", "P+E"],
+          ["Clustering (K-Means)", "C+I"],
+          ["Over/underfitting & Bias/Variance", "P+E"],
+          ["Métricas (F1, AUC, MAE/RMSE) & split s/ leakage", "P+E"],
+          ["NumPy, Pandas, Matplotlib & scikit-learn Pipeline", "I/P+E"]
+        ],
+        courses: [
+          { id: "c2_1", badge: "Grátis", bCls: "b-green", name: "3Blue1Brown — Linear Algebra & Calculus", url: "https://www.3blue1brown.com/", mods: "Essence of Linear Algebra (vetores, matrizes, dot) + Essence of Calculus (derivadas, regra da cadeia)." },
+          { id: "c2_2", badge: "Grátis", bCls: "b-green", name: "StatQuest (Josh Starmer)", url: "https://statquest.org/", mods: "Statistics Fundamentals + Machine Learning (bias/variance, CV, árvores, RF, GBDT)." },
+          { id: "c2_3", badge: "Grátis c/ Cert.", bCls: "b-amber", name: "Kaggle Learn (~11h)", url: "https://www.kaggle.com/learn", mods: "Pandas (~4h), Intro to ML (~3h) e Intermediate ML (~4h: Pipelines, CV, Data Leakage)." },
+          { id: "c2_4", badge: "Google Dev", bCls: "b-blue", name: "Google ML Crash Course (MLCC)", url: "https://developers.google.com/machine-learning/crash-course", mods: "ML Models (regressão linear/GD, logística, métricas/AUC) + Data Handling (generalização/overfitting)." },
+          { id: "c2_5", badge: "MOOC Oficial", bCls: "b-amber", name: "Inria MOOC — scikit-learn", url: "https://inria.github.io/scikit-learn-mooc/", mods: "Mód. 1 (Pipeline), 2 (Best Model), 5 (Ensembles), 6 (Evaluation) e 7 (K-Means/PCA)." }
+        ]
+      },
+      {
+        id: "T3", name: "Deep Learning (Conceito + 1 Experimento)", hours: 22, pct: 5.5, priority: "Baixa (Superficial)", color: "emerald",
+        keep: "Transformers detalhado fica na T4 (evita duplicação).",
+        cut: "CNNs pesadas, GANs, Diffusion, RL, multi-GPU, GPT inteiro do zero.",
+        topics: [
+          ["Neurônios / MLP & ativação (ReLU, sigmoid, softmax)", "C+E"],
+          ["Forward & Backpropagation", "C+E"],
+          ["Loss (MSE/cross-entropy), SGD/Adam & regularização", "C+I"],
+          ["CNN e RNN/LSTM (visão conceitual)", "C"],
+          ["1 experimento pequeno em PyTorch (Colab/Kaggle)", "I"]
+        ],
+        courses: [
+          { id: "c3_1", badge: "Grátis", bCls: "b-green", name: "Andrej Karpathy — Zero to Hero", url: "https://github.com/karpathy/nn-zero-to-hero", mods: "micrograd (autograd/backprop), início de makemore (embeddings/LayerNorm) e visão de GPT." },
+          { id: "c3_2", badge: "Doc Oficial", bCls: "b-slate", name: "PyTorch — 60 Minute Blitz", url: "https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html", mods: "Tensors, autograd, torch.nn e Training a Classifier (seu 1 exp. pequeno no Colab grátis)." },
+          { id: "c3_3", badge: "Grátis", bCls: "b-green", name: "StatQuest + fast.ai (opc.)", url: "https://statquest.org/", mods: "Vídeos curtos: ReLU/Softmax, Backprop, Cross-Entropy, CNN, Positional Encoding. fast.ai: só aulas 1–2 e 4." }
+        ]
+      },
+      {
+        id: "T4", name: "LLM Engineering & Generative AI ★", hours: 76, pct: 19.0, priority: "MUITO ALTA", color: "indigo",
+        keep: "Reaproveita Pydantic v2 e FastAPI dominados para Structured Outputs.",
+        cut: "Pré-treino, RLHF/DPO prático, vLLM/TensorRT, vídeo/áudio pesado.",
+        topics: [
+          ["Funcionamento de LLMs & tokenização (BPE)", "I+E"],
+          ["Embeddings, Attention (Q/K/V) & Transformer", "C+E"],
+          ["Context window, temperature & top-p", "P+E"],
+          ["Prompt Engineering versionado no Git", "P+E"],
+          ["Structured Outputs (Pydantic estrito)", "P+E"],
+          ["Function/Tool calling manual (sem framework)", "I+P+E"],
+          ["APIs LLM (retry, timeout, custo, fallback)", "P+E"],
+          ["Avaliação (golden set, LLM-as-a-judge) & alucinação", "P+E"],
+          ["Fine-tuning (conceito) + 1 exp. LoRA/PEFT (T4×2)", "C+I"]
+        ],
+        courses: [
+          { id: "c4_1", badge: "Grátis c/ Cert.", bCls: "b-amber", name: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course", mods: "Cap. 0–2 (arquiteturas, tokenizers/masks), Cap. 3 (FT base), Cap. 6 (BPE) + PEFT/LoRA/QLoRA." },
+          { id: "c4_2", badge: "Guia Oficial", bCls: "b-slate", name: "OpenAI + Anthropic Prompt Guides", url: "https://platform.openai.com/docs/guides/prompt-engineering", mods: "6 estratégias OpenAI + tutorial Anthropic (XML tags, instrução vs. dados, few-shot)." },
+          { id: "c4_3", badge: "Google Skills", bCls: "b-blue", name: "MLCC (LLMs) + Prompt Design in Vertex AI", url: "https://skills.google", mods: "MLCC: Intro LLMs, FT/Distillation/Prompting, Embeddings. Skills: lab Vertex AI Studio (créd. grátis)." },
+          { id: "c4_4", badge: "Vídeo Grátis", bCls: "b-green", name: "DeepLearning.AI (modo auditoria)", url: "https://learn.deeplearning.ai", mods: "Só vídeos grátis: ChatGPT Prompt Engineering for Devs e Evaluating & Debugging GenAI." }
+        ]
+      },
+      {
+        id: "T5", name: "RAG & Sistemas Inteligentes", hours: 60, pct: 15.0, priority: "Alta (Núcleo P2)", color: "indigo",
+        keep: "Aproveita PostgreSQL/SQLAlchemy que você já domina (via pgvector).",
+        cut: "GraphRAG, Pinecone/Qdrant em produção, LlamaIndex prático (só leitura).",
+        topics: [
+          ["Ingestão idempotente, extração PDF/MD & metadados", "P+E"],
+          ["Chunking (comparar ≥2 estratégias)", "I+P+E"],
+          ["Busca semântica + híbrida (tsvector + RRF)", "I+P+E"],
+          ["pgvector na mão (HNSW vs. IVFFlat)", "P+E"],
+          ["Reranking (CrossEncoder local)", "I+E"],
+          ["Avaliação RAG (Ragas, recall@k, MRR, fidelidade)", "P+E"],
+          ["Redução de alucinação & citações obrigatórias", "P+E"],
+          ["LangChain (langchain-postgres após manual)", "P+E"],
+          ["LlamaIndex (apenas leitura comparativa)", "C"]
+        ],
+        courses: [
+          { id: "c5_1", badge: "Doc Oficial", bCls: "b-slate", name: "pgvector (GitHub Oficial)", url: "https://github.com/pgvector/pgvector", mods: "Fase 1 manual: tipo vector, <=> cosseno, HNSW vs. IVFFlat e busca híbrida c/ Postgres." },
+          { id: "c5_2", badge: "Grátis Open", bCls: "b-green", name: "HF Open-Source AI Cookbook (RAG)", url: "https://github.com/huggingface/cookbook", mods: "Advanced RAG: chunking, sentence-transformers local e CrossEncoder reranker (bge-reranker)." },
+          { id: "c5_3", badge: "Doc Oficial", bCls: "b-slate", name: "langchain-postgres Docs", url: "https://python.langchain.com/docs/integrations/vectorstores/pgvector/", mods: "Fase 2: PGEngine, PGVectorStore (não o legado!), retrievers + Ollama/HF (R$ 0)." },
+          { id: "c5_4", badge: "Doc Oficial", bCls: "b-slate", name: "Ragas Metrics Docs", url: "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/", mods: "Faithfulness, Answer Relevancy, Context Precision e Context Recall." }
+        ]
+      },
+      {
+        id: "T6", name: "Agentes de IA (LangGraph)", hours: 44, pct: 11.0, priority: "Alta (Núcleo P3)", color: "violet",
+        keep: "Framework único: LangGraph (conecta direto com P2 e T4).",
+        cut: "Google ADK, CrewAI, AutoGen, enxames multiagentes autônomos.",
+        topics: [
+          ["Workflow determinístico vs. agente autônomo", "P+E"],
+          ["Tool calling validado & planejamento simples", "P+E"],
+          ["Memória curta (thread) vs. longa (RAG/Store)", "P+E"],
+          ["LangGraph (StateGraph, nós, arestas, HITL)", "P+E"],
+          ["Multiagentes (padrões supervisor/handoff — conc.)", "C+E"],
+          ["Controle de execução (max_steps, timeout, erros)", "P+E"],
+          ["Segurança OWASP LLM 2026 (LLM03/06/08/09)", "P+E"],
+          ["Avaliação de trajetória (não só texto final)", "I+P+E"]
+        ],
+        courses: [
+          { id: "c6_1", badge: "Grátis Oficial", bCls: "b-green", name: "LangChain Academy — Intro to LangGraph", url: "https://github.com/langchain-ai/langchain-academy", mods: "Mód. 1 (Chain/Router/Agent), 2 (State/Memory), 3 (HITL/Breakpoints), 4 (Subgrafos), 5 (Store), 6 (Deploy)." },
+          { id: "c6_2", badge: "Guia Técnico", bCls: "b-slate", name: "Anthropic — Building Effective Agents", url: "https://www.anthropic.com/engineering/building-effective-agents", mods: "Workflows vs. Agents, 5 padrões e quando NÃO usar agente." },
+          { id: "c6_3", badge: "Grátis c/ Cert.", bCls: "b-amber", name: "HF AI Agents Course (seletivo)", url: "https://huggingface.co/learn/agents-course", mods: "Unit 1 (ReAct), Unit 2.3 (LangGraph — pule smolagents/LlamaIndex), Unit 3 (Agentic RAG) e Bonus Unit 2." },
+          { id: "c6_4", badge: "Padrão 2026", bCls: "b-red", name: "OWASP Top 10 for LLM Apps (2026)", url: "https://genai.owasp.org/llm-top-10/", mods: "LLM01 Injection, LLM02 Disclosure, LLM03 Excessive Agency (#3!), LLM06 Unbounded Consumption (#6!), LLM08, LLM09 e LLM10." }
+        ]
+      },
+      {
+        id: "T7", name: "MLOps & Infraestrutura (Local + GCP / AWS)", hours: 44, pct: 11.0, priority: "Média–Alta", color: "slate",
+        keep: "MLflow restrito exclusivamente ao P1 (sem espalhar para P2–P4).",
+        cut: "Kubernetes, Terraform pesado, Airflow/Kubeflow, Feature Store, Grafana/Jaeger, vLLM.",
+        topics: [
+          ["Docker seguro (não-root) & Compose c/ healthcheck", "P+E"],
+          ["Linux essencial (permissões, processos, SIGTERM)", "I+P"],
+          ["Cloud menor custo (GCP Cloud Run / AWS Free Tier)", "I+P"],
+          ["CI/CD no GitHub Actions (lint, mypy, pytest, Docker)", "P+E"],
+          ["MLflow local (Tracking/Registry — só P1)", "I+P"],
+          ["Versionamento de prompt, índice e modelo", "I+P+E"],
+          ["Logs JSON (structlog), /health, /ready & métricas LLM", "P+E"],
+          ["Segurança de dados (.env, IAM mín., LGPD básica)", "P+E"]
+        ],
+        courses: [
+          { id: "c7_1", badge: "Grátis Open", bCls: "b-green", name: "Made With ML (Goku Mohandas)", url: "https://madewithml.com/", mods: "1. Design, 5. Utilities, 6. Test, 7. Reproducibility e 8. Production (CI/CD & monitoring)." },
+          { id: "c7_2", badge: "Doc Oficial", bCls: "b-slate", name: "MLflow Docs (exclusivo P1)", url: "https://mlflow.org/docs/latest/index.html", mods: "Tracking (log_param/log_metric) e Model Registry (pyfunc.load_model) local." },
+          { id: "c7_3", badge: "Doc Oficial", bCls: "b-slate", name: "Docker Docs + GitHub Actions", url: "https://docs.docker.com/", mods: "Multi-stage não-root, Compose healthcheck, CI YAML (3.000 min/mês c/ Student Pack)." },
+          { id: "c7_4", badge: "Google + AWS", bCls: "b-blue", name: "Google Skills & AWS Skill Builder / Educate", url: "https://skills.google", mods: "GCP: Cloud Run (--min-instances=0), Vertex AI, IAM. AWS (skillbuilder.aws): Fundamentals of ML & AI, AI Practitioner Path, Educate s/ cartão." }
+        ]
+      }
+    ];
+
+    const MONTHLY = [
+      { m: "Jan", mode: "M1 Provas", t1: 16, t2: 0, t3: 0, t4: 0, t5: 0, t6: 0, t7: 0, c: 0, tot: 16, goal: "Provas 12/01–28/02 · autodiagn. s/ IA · P0 início (pytest)" },
+      { m: "Fev", mode: "M1 Provas", t1: 14, t2: 0, t3: 0, t4: 0, t5: 0, t6: 0, t7: 0, c: 2, tot: 16, goal: "Fim provas 28/02 · P0 integr./async/ruff/mypy · CV base" },
+      { m: "Mar", mode: "M2 Fech.", t1: 20, t2: 0, t3: 0, t4: 0, t5: 0, t6: 0, t7: 8, c: 2, tot: 30, goal: "12/03 Serra 0h · 13/03 fim sem. · P0 concluído" },
+      { m: "Abr", mode: "M3 Mud.", t1: 6, t2: 10, t3: 0, t4: 0, t5: 0, t6: 0, t7: 2, c: 0, tot: 18, goal: "03/04 mudança AL · rampa leve · NumPy na mão" },
+      { m: "Mai", mode: "M4 Cruz.", t1: 4, t2: 32, t3: 0, t4: 0, t5: 0, t6: 0, t7: 6, c: 2, tot: 44, goal: "19/05 prazo MEC · P1 (sklearn + MLflow) · pilotos PB" },
+      { m: "Jun", mode: "M4 Cruz.", t1: 2, t2: 22, t3: 12, t4: 4, t5: 0, t6: 0, t7: 4, c: 0, tot: 44, goal: "P1 concluído (Plano B 8/8!) · teoria DL · intro LLM" },
+      { m: "Jul", mode: "M4 Cruz.", t1: 2, t2: 0, t3: 10, t4: 24, t5: 6, t6: 0, t7: 0, c: 2, tot: 44, goal: "1 exp. PyTorch · LLM+Pydantic+tool loop · início P2" },
+      { m: "Ago", mode: "M4 Cruz.", t1: 2, t2: 0, t3: 0, t4: 18, t5: 20, t6: 0, t7: 0, c: 4, tot: 44, goal: "P2 v1 (pgvector manual + evals) · Portf. mín. pronto!" },
+      { m: "Set", mode: "M4 Cruz.", t1: 0, t2: 0, t3: 0, t4: 10, t5: 22, t6: 6, t7: 0, c: 4, tot: 42, goal: "P2 concluído (LC + Ragas) · blueprint P3 · aplicar AI Eng" },
+      { m: "Out", mode: "M4 Cruz.", t1: 0, t2: 0, t3: 0, t4: 12, t5: 8, t6: 20, t7: 2, c: 2, tot: 44, goal: "P3 (Atlas v1 LangGraph) · 1 exp. LoRA/PEFT vs. RAG" },
+      { m: "Nov", mode: "M4* Cruz.", t1: 0, t2: 0, t3: 0, t4: 4, t5: 4, t6: 14, t7: 12, c: 4, tot: 38, goal: "P3 fechado · integra P4 (logs JSON, custo, E2E) · STAR" },
+      { m: "Dez", mode: "M5 Pausa", t1: 0, t2: 0, t3: 0, t4: 4, t5: 0, t6: 4, t7: 10, c: 2, tot: 20, goal: "P4 concluído (deploy baixo custo) · pausa 7–10 dias" }
+    ];
+
+    const WEEKLY_MODES = {
+      m1: {
+        title: "Modo M1 — Provas Estácio (Jan–Fev · ~4h/sem prog. + 8–9h Estácio)",
+        rows: [
+          ["Seg (JJ)", "Janela oposta JJ", "Estácio (1h30)"],
+          ["Ter", "Janela principal", "Estácio (2h00)"],
+          ["Qua (JJ)", "Janela oposta JJ", "Programação — P0 leve / pytest (1h00)"],
+          ["Qui (opc.)", "Janela principal", "Estácio (2h00)"],
+          ["Sex (JJ)", "Janela oposta JJ", "Programação — exercícios / revisão (1h00)"],
+          ["Sáb", "2 blocos (pausa/marmitas)", "Estácio (2h30–3h30) + Programação (2h00)"],
+          ["Dom", "Folga obrigatória", "Descanso total (0h)"]
+        ]
+      },
+      m3: {
+        title: "Modo M3 — Mudança AL (Abr · rampa 2h → 4h → 5h → 7h/sem)",
+        rows: [
+          ["Seg (JJ)", "Janela oposta JJ", "Estácio leve / casa (1h00)"],
+          ["Ter", "Janela principal", "Programação — NumPy / revisão (1h30)"],
+          ["Qua (JJ)", "Janela oposta JJ", "Estácio leve / casa (1h00)"],
+          ["Qui (opc.)", "Janela principal", "Programação — prática curta (1h30)"],
+          ["Sex (JJ)", "Janela oposta JJ", "Descanso ou revisão rápida"],
+          ["Sáb", "1 bloco curto", "Programação (1h30) + marmitas/mudança"],
+          ["Dom", "Folga obrigatória", "Descanso total (0h)"]
+        ]
+      },
+      m4: {
+        title: "Modo M4 — Cruzeiro (Mai–Nov · 8–12h/sem, alvo 10h + 4–6h Estácio)",
+        rows: [
+          ["Seg (JJ)", "Janela oposta JJ", "Estácio (1h30–2h00) — ou +1h prog. no teto 12h"],
+          ["Ter", "Janela principal", "Programação profunda #1 (1h45 / 2h15 / 2h30)"],
+          ["Qua (JJ)", "Janela oposta JJ", "Estácio (1h30–2h00)"],
+          ["Qui (opc.)", "Janela principal", "Programação profunda #2 (1h30 / 2h00 / 2h15)"],
+          ["Sex (JJ)", "Janela oposta JJ", "Programação — revisão / DSA / evals (1h15 / 1h30 / 1h45)"],
+          ["Sáb", "2 blocos (marmitas)", "Projeto longo (3h30 / 4h15 / 4h30) + Estácio (1–2h)"],
+          ["Dom", "Folga obrigatória", "Descanso total (0h)"]
+        ]
+      }
+    };
+
+    const PROJECTS = [
+      {
+        id: "P0", name: "Endurecimento de Engenharia (Motoboy + Entre Nós)", when: "Jan–Mar/2027 · 46h", color: "",
+        obj: "Sair de 'funciona no Swagger' para código confiável, testável, seguro e reproduzível — sustenta AI Engineer e Plano B Backend Jr.",
+        req: "Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.0, Postgres, Alembic, pytest+httpx, ruff, mypy, PyJWT+pwdlib, structlog, Docker não-root, GH Actions. Motoboy: NUMERIC/Decimal + CTE/window + índice em ~50k linhas. Entre Nós: 100% determinístico (zero LLM), token secrets TTL/uso único + lock atômico.",
+        pre: "Base já dominada (Python, POO, FastAPI, SQLAlchemy, Postgres, REST, Git).",
+        steps: "(1) Autodiagnóstico s/ IA + issues (6h, Jan) → (2) conftest.py + pytest unit./integr. (14h, Jan–Fev) → (3) Alembic + 50k linhas + EXPLAIN + corrida QR (12h, Mar) → (4) OWASP API 2023 + ruff/mypy + async (8h, Mar) → (5) Docker + CI + logs + /health e /ready (6h, Mar).",
+        tests: "Unitários parametrizados (Decimal, negativos, vazios); integração HTTP→Postgres; adversariais (BOLA 403/404, JWT expirado 401, mass assignment, replay e corrida QR). Meta: ≥70% nas regras críticas.",
+        docs: "README (Diátaxis + badge CI), 2 ADRs por projeto (c/ consequência negativa), C4 (Contexto+Contêiner), docs/sql-benchmark.md e docs/security-review.md.",
+        gh: "Repos públicos sem segredos, .env.example, PR provando CI bloqueando teste quebrado, GIF/vídeo 60–90s.",
+        trade: "Decimal vs. float; def vs. async def; UNIQUE/FOR UPDATE vs. if na app; por que NÃO pôr LLM no Entre Nós.",
+        dod: [
+          "docker compose up --build sobe API + Postgres + Alembic em 1 comando",
+          "pytest (unit. + integr. + adversariais) verde local e no GH Actions",
+          "alembic downgrade -1 + upgrade head testados sem erro",
+          "EXPLAIN (ANALYZE, BUFFERS) antes/depois em ~50k linhas",
+          "ruff e mypy passando limpos nas camadas críticas",
+          "Defende arquitetura e 2 trade-offs em 3 min sem IA"
+        ]
+      },
+      {
+        id: "P1", name: "Machine Learning Prediction API (scikit-learn + MLflow local)", when: "Mai–Jun/2027 · 38h", color: "emerald",
+        obj: "Dominar o ciclo tabular completo (baseline → CV s/ leakage → métricas → MLflow → FastAPI) e saber quando ML clássico vence LLM.",
+        req: "Dados sintéticos realistas Motoboy (ou dataset público), pandas/numpy/matplotlib, scikit-learn (Pipeline, ColumnTransformer, Dummy, Linear/Logística, RF/GBDT), MLflow local (só neste projeto!), FastAPI com modelo no lifespan, Pydantic v2, /predict & /model-info, Docker + CI.",
+        pre: "P0 + T2 (álgebra/estatística, métricas, bias/variance, leakage, NumPy/Pandas/sklearn).",
+        steps: "(1) Pergunta + holdout antes de tudo + EDA (6h) → (2) Baseline Dummy + Linear + RF + ≥5 runs MLflow (10h) → (3) Análise de erro + artefato final no holdout (6h) → (4) FastAPI lifespan + Pydantic + Docker + testes (10h) → (5) Model Card, gráficos, ADRs, C4, CI (6h).",
+        tests: "Schema/faixa (422), zero data leakage no Pipeline, vencedor bate Dummy no holdout, contrato /predict + model_version, reprodutibilidade (random_state).",
+        docs: "README (origem/limitação dos dados, tabela MLflow, curl), docs/model-card.md, 2 ADRs, C4 e prints MLflow em docs/figures/.",
+        gh: "Repo público (src/train.py reproduzível, notebook só EDA) + CI verde.",
+        trade: "ML clássico vs. LLM; como evitou leakage; escolha de métrica vs. acurácia; lifespan vs. por request; script vs. notebook.",
+        dod: [
+          "python -m src.train reproduzível fora de notebook",
+          "≥5 runs comparáveis registrados no MLflow local",
+          "Modelo vencedor supera Dummy baseline no holdout final",
+          "FastAPI + Docker servindo /predict e /model-info",
+          "pytest + ruff verdes no GitHub Actions",
+          "Model Card + 2 ADRs + C4 explicáveis em 3 min"
+        ]
+      },
+      {
+        id: "P2", name: "Document Intelligence — RAG (pgvector manual → LangChain + Ragas)", when: "Jul–Set/2027 · 56h", color: "indigo",
+        obj: "Construir RAG por dentro (sem mágica), depois comparar com LangChain sob a mesma interface, medir com golden set + Ragas e blindar contra OWASP LLM 2026.",
+        req: "2A Manual (32h): ingestão PDF/MD idempotente (hash), chunking, embeddings locais/free, Postgres + pgvector (HNSW, cosseno), busca híbrida (tsvector+RRF), citações [doc:chunk] e Pydantic. 2B LangChain (14h): langchain-postgres atrás da mesma interface. 2C Evals/Seg. (10h): golden set 25–30 casos (c/ 'sem resposta'), Ragas/recall@k/MRR + OWASP LLM01/08/09.",
+        pre: "P0 + T2 (cosseno) + T4 (tokens, embeddings, Pydantic, alucinação) + T5.",
+        steps: "(1) Docker pgvector + Alembic + ingestão (10h) → (2) Retriever híbrido + citações s/ IA geradora (12h) → (3) Golden set + 2 chunkings comp. (10h) → (4) Refatoração LangChain + comparativo (14h) → (5) Testes adversariais + docs (10h).",
+        tests: "Unitários c/ fakes (R$ 0 no CI!); integração pgvector + filtro owner_id; eval/run_eval.py (JSON versionado); ≥5 adversariais (injection, BOLA vetorial LLM09, LLM08, fora de escopo).",
+        docs: "README c/ tabela real (chunk A×B; vetorial×híbrida; manual×LC), docs/eval-report.md (3 falhas reais analisadas), 3 ADRs e C4.",
+        gh: "Repo público doc-intelligence-rag, corpus reproduzível, JSONs de eval, CI verde c/ fakes.",
+        trade: "pgvector vs. Qdrant/Pinecone; chunk pequeno vs. grande; vetorial vs. híbrida; manual vs. LangChain; fakes no CI vs. evals sob demanda.",
+        dod: [
+          "RAG manual em pgvector com citações verificadas",
+          "Versão LangChain + tabela comparativa justa",
+          "Golden set 25–30 perguntas (incluindo 'sem resposta')",
+          "≥2 configurações comparadas com números reais",
+          "≥5 testes adversariais OWASP LLM 2026 passando",
+          "3 ADRs + C4 + eval-report.md (3 falhas reais)"
+        ]
+      },
+      {
+        id: "P3", name: "AI Agent — Atlas v1 (LangGraph: Tools, Memória, HITL & Evals)", when: "Set–Out/2027 · 44h", color: "violet",
+        obj: "Diferenciar workflow determinístico de agente, modelar StateGraph em LangGraph, aplicar Human-in-the-Loop, OWASP LLM03/06 e avaliar trajetória de ferramentas.",
+        req: "1 agente vertical auditável em LangGraph: 3 tools de leitura (incl. P2) + 1 de escrita com interrupt/aprovação humana; checkpointer Postgres (thread_id); allowlist (zero shell/SQL livre!); timeout, retry, max_steps e teto de tokens.",
+        pre: "P0 + P2 + T4 (tool calling manual!) + T6.",
+        steps: "(1) Blueprint grafo + ADRs + riscos (8h, Set) → (2) StateGraph + 3 tools + recursion_limit (12h) → (3) Checkpointer + interrupt HITL (10h) → (4) Erros/timeout + 15–20 cenários eval trajetória (10h) → (5) Diagrama + trace + demo (4h).",
+        tests: "Unitários c/ fakes (transições, limite de passos, bloqueio de tool, aprovação×rejeição); integração thread_id; adversariais (escrita s/ confirmação, injection na tool, loop LLM06); evals trajetória.",
+        docs: "README (diagrama do grafo, permissões tools, trace real), 3 ADRs, C4 e docs/agent-eval-report.md.",
+        gh: "Repo público atlas-agent-v1, CI verde c/ fakes, GIF/vídeo 60–90s pausando p/ aprovação humana.",
+        trade: "Workflow vs. agente; por que LangGraph; avaliação de trajetória; por que proibir shell/SQL livre e exigir HITL.",
+        dod: [
+          "Grafo com 3 tools leitura + 1 escrita HITL",
+          "Checkpointer persistindo estado por thread_id",
+          "Limites, timeout e fallback testados com erro simulado",
+          "15–20 cenários de trajetória avaliados com métricas",
+          "Testes OWASP LLM03/LLM06 e injection verdes",
+          "3 ADRs + diagrama do grafo + demo curta"
+        ]
+      },
+      {
+        id: "P4", name: "Production AI System — Atlas v2 (Integração P2 + P3)", when: "Nov–Dez/2027 · 36h", color: "slate",
+        obj: "Integrar P2 + P3 em monólito modular FastAPI pronto para produção: observabilidade leve, teto de custo, segurança, testes E2E e deploy de baixo custo.",
+        req: "FastAPI (/auth, /documents, /chat, /threads/{id}/approve, /health, /ready); Postgres+pgvector único + tabela llm_audit_logs (request_id, prompt_version, index_version, model, tokens, cost_usd, latency_ms, fallback_used); logs JSON; SQL view p50/p95; timeout/retry/fallback/rate limit/teto diário; Docker multi-stage não-root + GH Actions + Cloud Run (--min-instances=0) ou AWS Free Tier.",
+        pre: "P0 + P2 + P3 + T7.",
+        steps: "(1) Monólito modular + Alembic unificado (10h) → (2) Obs. leve + prompt_version + fallback + teto diário (10h) → (3) E2E + BOLA + 429 (6h) → (4) Docker/CI + deploy baixo custo c/ alerta + rollback (6h) → (5) README âncora + vídeo 2 min (4h).",
+        tests: "E2E c/ fakes (login→ingestão→pergunta→interrupt→aprovação→llm_audit_logs); BOLA, 401, 429, teto diário; timeout/500 simulado→fallback; smoke test pós-deploy.",
+        docs: "README âncora (arquitetura, métricas P2/P3, log JSON, custo/1.000 req., vídeo), 2–3 ADRs finais, C4 completo e docs/runbook.md.",
+        gh: "Repo principal atlas com tag v2.0.0, CI verde e vídeo 2 min.",
+        trade: "Monólito modular vs. microsserviços; obs. Postgres+JSON vs. stack pesada; rollback de prompt/índice; custo × qualidade × latência.",
+        dod: [
+          "docker compose sobe P2+P3+FastAPI+PG/pgvector+Alembic",
+          "Auth + isolamento por user_id + HITL integrados",
+          "llm_audit_logs + logs JSON com metadados completos",
+          "Teto diário e fallback testados automaticamente",
+          "Deploy baixo custo c/ Budget Alert (ou R$ 0 + vídeo)",
+          "Tag v2.0.0 + Runbook + C4 + ADRs + vídeo 2 min"
+        ]
+      },
+      {
+        id: "V1", name: "Opcional 'Vitrine' — LoRA no Hugging Face ou Notebook Kaggle + Artigo", when: "Q3–Q4 / Jan/28 · 16–20h", color: "emerald",
+        obj: "Atender diretamente ao que o iFood GenAI publica valorizar (HF, Kaggle, artigos, noção de fine-tuning) sem atrasar P0–P4.",
+        req: "Escolha 1: (A) LoRA/PEFT pequeno (0.5B–3B/BERTimbau) em Kaggle T4×2 / Colab T4 comparando Zero-shot × Few-shot × LoRA + Model Card no HF + artigo 600–900 palavras; OU (B) Notebook didático reproduzível no Kaggle + artigo técnico.",
+        pre: "T3 + T4 + disciplina de golden set (P2).",
+        steps: "(1) Dataset limpo + holdout (4h) → (2) Baseline (2h) → (3) Treino LoRA T4 (4h) → (4) Comparativo (3h) → (5) Model Card/HF (3h) → (6) Artigo (3h).",
+        tests: "Mesmo holdout para todas as abordagens; checar overfit, erro, latência e formato.",
+        docs: "Model Card + Dataset Card (com aviso se sintético) + artigo curto.",
+        gh: "Link no GitHub, CV e LinkedIn.",
+        trade: "Quando prompt/RAG vencem e em quais critérios (volume, latência, formato) LoRA pequeno compensa.",
+        dod: [
+          "Resultado reproduzível em GPU grátis",
+          "Tabela comparativa honesta (baseline × LoRA)",
+          "Model Card / notebook publicado",
+          "Artigo técnico curto (600–900 palavras) no ar"
+        ]
+      }
+    ];
+
+    const PILLARS = [
+      ["1. DSA (sem IA!)", "2× 20–25m", "Arrays, strings, hash, Big O", "Two pointers, sliding win., stack", "BFS/DFS, recursão, heap", "Timer 30 min"],
+      ["2. Python prático", "15m quinz.", "Comprehensions, Decimal", "Decorators, typing, asyncio", "JSON/regex, itertools", "Debug traceback"],
+      ["3. SQL", "20m 1×/sem", "JOIN, GROUP BY, subqueries", "CTEs, window, EXPLAIN, índices", "Métricas + pgvector", "2–3 queries cronom."],
+      ["4. Resolução", "Toda DSA", "Roteiro 5 passos", "Narrar em voz alta s/ IA", "Desafio 45 min", "Case aberto de IA"],
+      ["5. Fund. ML", "15–20m Q2+", "—", "Overfit, bias/var, leakage, métr.", "Flashcards em voz alta", "ML vs. DL vs. LLM"],
+      ["6. Conceitos LLM", "20m Q3+", "—", "Leitura leve opcional", "Tokens, attention, RAG, evals", "RAG×LoRA, OWASP 26"],
+      ["7. System Design", "30m/mês+", "Fluxo rota→DB (P0)", "REST, BOLA, cache, filas", "Desenhar RAG end-to-end", "Agente c/ HITL/custo"],
+      ["8. Pitch projetos", "15m/mês", "3 min Motoboy/Entre Nós", "3 min P0 + P1 (Plano B)", "3 min P0+P1+P2 (AI)", "3 min P2+P3+P4 (+V1)"],
+      ["9. STAR", "1/mês→oral", "3 histórias base", "#4: reprovação iFood + CV", "Entrevista por IA (60–120s)", "Mocks 45 min"],
+      ["10. Inglês téc.", "Diário+15m", "Docs pytest/Alembic/PG", "Docs sklearn/MLflow", "Docs pgvector/LC/OWASP", "LangGraph + 5 resp. EN"]
+    ];
+
+    const INTERVIEW_SOURCES = [
+      { id: "is1", text: "NeetCode Roadmap / 150 — apenas 40–60 problemas base (Arrays, Two Pointers, Sliding Window, Stack, Binary Search, Trees, Heap)", url: "https://neetcode.io/" },
+      { id: "is2", text: "LeetCode SQL 50 — seções Joins, Aggregate, Grouping, Subqueries e Advanced Select em PostgreSQL", url: "https://leetcode.com/studyplan/sql-50/" },
+      { id: "is3", text: "Chip Huyen — Introduction to Machine Learning Interviews (grátis web, incl. ML System Design)", url: "https://huyenchip.com/ml-interviews-book/" },
+      { id: "is4", text: "System Design Primer (fundamentos) + Tech Interview Handbook Behavioral (STAR)", url: "https://www.techinterviewhandbook.org/behavioral" },
+      { id: "is5", text: "freeCodeCamp — A2/B1 English for Developers (15–20 min nos dias sem código)", url: "https://www.freecodecamp.org" }
+    ];
+
+    const READINESS = [
+      "1. P0 público, sem segredos, .env.example",
+      "2. docker compose up --build sobe API + PG + Alembic",
+      "3. pytest (unit.+integr.) verde + GitHub Actions",
+      "4. Alembic + JOIN/GROUP BY + índice EXPLAIN + lock",
+      "5. Auth/hash/401/403/BOLA + erros HTTP consistentes",
+      "6. Defende arq., 2 trade-offs e 1 bug em 3 min s/ IA",
+      "7. Live coding Easy em 25–30 min s/ IA narrando",
+      "8. CV ATS 1 pág. + LinkedIn + pitch + vídeo 60–90s (Plano B!)",
+      "9. [AI Eng] P1 + P2 no ar (MLflow + RAG evals + OWASP LLM 2026)",
+      "10. [AI Eng] Defende ML×LLM, RAG×FT, evals e STAR iFood em 3 min"
+    ];
+
+    const SELF_DIAG = [
+      "1. docker compose up --build sobe API + Postgres + Alembic sem passo oculto?",
+      "2. pytest (unitário + integração) roda verde no GitHub Actions?",
+      "3. Motoboy usa NUMERIC/Decimal + índice planejado/medido?",
+      "4. Entre Nós protege confirmação dupla / QR contra race condition?",
+      "5. Implementa do zero, s/ IA, auth + hash + JWT + 401/403 + 1 teste negativo?"
+    ];
+
+    const MASTERIES = [
+      ["T1", "Python avançado & typing (ruff/mypy)", "Generators, decorators, ctx mgr, Protocol", "Escreve ctx mgr/decorator + tipagem s/ IA", "ruff+mypy no CI; Decimal, dataclass", "Generator vs. lista; float vs. dinheiro"],
+      ["T1", "POO, SOLID (SRP/DIP) & Patterns", "Composição, SRP/DIP, Adapter/Strategy", "Refatora acoplamento c/ Adapter (fake)", "Domínio ≠ HTTP/ORM; commits refactor", "Abstração que recusou criar"],
+      ["T1", "DSA & Complexidade (Big O)", "O(1)/O(n)/O(n log n)/O(n²); hash/set", "Easy em <25 min s/ IA narrando", "Evita lookups lineares em loops quentes", "Tempo × espaço e otimização"],
+      ["T1", "asyncio, FastAPI & Pydantic v2", "def vs. async def; I/O vs. CPU", "Rota c/ lifespan, Pydantic v2, httpx", "Zero I/O bloq. em async def; erros ok", "Por que time.sleep trava API"],
+      ["T1", "SQL, Postgres, SQLAlchemy & Alembic", "N+1, MVCC, B-tree, EXPLAIN, locks", "JOIN+CTE+window+Alembic manual", "downgrade -1; índice 50k; FOR UPDATE", "Lê EXPLAIN + evita race cond."],
+      ["T1", "pytest & Testes (unit./integr./BOLA)", "Pirâmide; unit. vs. integr. vs. fake", "conftest.py rollback + parametrize s/ IA", "Postgres real no CI; BOLA 403/401/422", "Isolamento DB s/ over-mocking"],
+      ["T1", "Git, Arq. (ADR/C4) & OWASP API", "Branch/PR; OWASP API1–API3", "1 ADR (5 seç.) + C4 + PR <300 linhas", "Sem segredos; CI bloqueia; security.md", "1 trade-off ADR + BOLA mitigado"],
+      ["T2", "Álgebra Linear aplicada", "Vetor, matriz, dot, L2, cosseno", "dot, norma e cosseno no NumPy", "Checa shapes e normalização no P2", "Por que dividir por ‖a‖·‖b‖"],
+      ["T2", "Probabilidade, Estatística & GD", "Média/var, Bayes, softmax, gradiente", "softmax(T) + GD 1D no NumPy", "Percentis p50/p95 em latência/erros", "T=0 vs. 1.5; intuição GD"],
+      ["T2", "Pipeline ML & Validação s/ leakage", "Split, CV, over/underfit, bias/var", "Pipeline+ColumnTransformer+cross_val", "Holdout isolado; script reproduzível", "Como prova zero data leakage"],
+      ["T2", "Modelos clássicos & Métricas", "Regressão, classif., RF, K-Means", "Dummy vs. Linear vs. RF; F1 na mão", "Métrica pelo risco; model-card.md", "Recall×Precision; ML vs. LLM"],
+      ["T3", "Redes neurais, backprop & PyTorch", "ReLU/softmax, backprop, loss, Adam", "1 loop PyTorch (zero_grad/backward)", "Identifica overfit na curva treino×val", "Por que ativação não-linear"],
+      ["T3", "CNN, RNN & Transformers (arq.)", "Espacial vs. seq. vs. atenção", "Inspeção de shapes em modelo HF", "Escolhe encoder vs. decoder certo", "Por que Transformer venceu RNN"],
+      ["T4", "Tokens, Embeddings, Att. & Parâm.", "BPE, context window, temp., top-p", "Conta tokens/custo; dist. embeddings", "Monitora tokens_in/out (P2–P4)", "Janela grande ≠ substitui RAG"],
+      ["T4", "Prompt, Structured Outputs & Tool", "Zero/few-shot, system×user, risco", "Pydantic estrito + tool loop manual", "prompt_version, retry, recusa ok", "Como garante JSON e depura"],
+      ["T4", "Fine-tuning / LoRA / PEFT", "Prompt vs. RAG vs. FT vs. LoRA", "1 exp. pequeno (Colab/Kaggle T4)", "Compara baseline × LoRA honesto", "Quando NÃO fazer FT"],
+      ["T4", "Avaliação LLMs & Alucinação", "Factual vs. fidelidade; LLM-as-judge", "Mini golden set + check + rubrica", "Métricas JSON version.; 's/ resposta'", "Medir saída não-determinística"],
+      ["T5", "Ingestão, Chunking, pgvector & Híbr.", "Overlap, HNSW/IVFFlat, híbrida, rerank", "Ingestão + híbrida (RRF) manual", "Idempotência, owner_id, citações (P2)", "Chunk P×G; híbrida×vetorial"],
+      ["T5", "LangChain & comparativo manual", "Abstração LC vs. LlamaIndex (conc.)", "Refatora P2 p/ LC (mesma interface)", "Compara manual×LC (LOC/debug/métr.)", "Quando puro vence framework"],
+      ["T5", "Evals RAG (Ragas) & LLM08/09", "recall@k, MRR, LLM08/09, injection", "run_eval.py (25–30) + 5 adversariais", "2 configs comp. + 3 falhas reais", "Como provou melhora + BOLA"],
+      ["T6", "LangGraph, Workflow & Memória", "Workflow vs. agente; memória C×L", "StateGraph + nós + arestas cond.", "Checkpointer thread_id + HITL (P3)", "Onde não usar agente + escolha"],
+      ["T6", "Controle, Seg. (LLM03/06) & Evals", "Excessive Agency, loop, trajetória", "max_steps, timeout, allowlist, fakes", "15–20 trajetórias + fallback (P3/P4)", "Impedir loop/gasto + CI s/ token"],
+      ["T7", "Docker, Linux & CI/CD", "Camadas, não-root, SIGTERM, CI", "Dockerfile+Compose+GH Actions s/ IA", "1 comando sobe; CI c/ Postgres", "Debug boot; imagem menor"],
+      ["T7", "MLflow (P1) & Versionamento", "Tracking, Registry, drift conceitual", "≥5 runs MLflow local (só P1)", "/model-info + prompt/index_version", "Reproduzir modelo de 3m atrás"],
+      ["T7", "Cloud baixo custo, Obs. & Seg.", "Scale-to-zero, IAM mín., p50/p95", "1 deploy c/ Budget Alert + request_id", "llm_audit_logs, teto, runbook.md", "O que monitora + queda LLM"]
+    ];
+
+    const KPIS = [
+      { id: "dsa", label: "Exercícios DSA sem IA", target: 60, unit: "" },
+      { id: "sql", label: "Exercícios SQL manuais", target: 35, unit: "" },
+      { id: "adr", label: "ADRs publicados nos repos", target: 14, unit: "" },
+      { id: "c4", label: "Diagramas C4 (Contexto+Contêiner)", target: 5, unit: "" },
+      { id: "cov", label: "Cobertura pytest regras críticas", target: 70, unit: "%" },
+      { id: "owasp", label: "Testes adversariais OWASP (API+LLM)", target: 12, unit: "" },
+      { id: "gs", label: "RAG golden set (nº casos)", target: 25, unit: "" },
+      { id: "traj", label: "Cenários eval trajetória (P3)", target: 15, unit: "" },
+      { id: "star", label: "Histórias STAR prontas", target: 6, unit: "" },
+      { id: "mocks", label: "Simulações de entrevista", target: 12, unit: "" },
+      { id: "spend", label: "Gasto cloud/APIs (teto R$ 120)", target: 120, unit: "R$", invert: true }
+    ];
+
+    function defaultState() {
+      return {
+        theme: "dark",
+        updatedAt: 0,
+        trackChecks: {},
+        projStatus: { P0: "Backlog", P1: "Backlog", P2: "Backlog", P3: "Backlog", P4: "Backlog", V1: "Congelado" },
+        projHours: {},
+        projLinks: {},
+        projDod: {},
+        monthlyReal: {},
+        masteryChecks: {},
+        masteryEvid: {},
+        readiness: {},
+        selfDiag: {},
+        interviewSources: {},
+        starNotes: "",
+        logs: [],
+        kpis: {}
+      };
+    }
+
+    let state = loadState();
+    let activeTrackFilter = "ALL";
+    let activeMasteryFilter = "ALL";
+    let activeWeeklyMode = "m1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch {
+        return defaultState();
+      }
+    }
+
+    const DIRTY_KEY = STORAGE_KEY + "_dirty";
+    const IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
+    let syncTimer = null;
+    let isSyncing = false;
+
+    function fmtTimeNow() {
+      return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function setSaveStatus(msg) {
+      const el = document.getElementById("saveStatus");
+      if (el) el.textContent = msg;
+    }
+
+    function scheduleSyncPush(force = false) {
+      if (!IS_HTTP) return;
+      if (syncTimer) clearTimeout(syncTimer);
+      if (force) {
+        syncTimer = null;
+        syncToServer(true);
+        return;
+      }
+      syncTimer = setTimeout(() => {
+        syncTimer = null;
+        syncToServer(false);
+      }, 450);
+    }
+
+    async function syncToServer(force = false) {
+      if (!IS_HTTP) return;
+      if (isSyncing && !force) return;
+      isSyncing = true;
+      try {
+        const res = await fetch("./api/state", {
+          method: "PUT",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            updatedAt: state.updatedAt || Date.now(),
+            state,
+            force: Boolean(force)
+          })
+        });
+        if (res.status === 200) {
+          localStorage.removeItem(DIRTY_KEY);
+          setSaveStatus("Sincronizado ✓ " + fmtTimeNow());
+        } else if (res.status === 409) {
+          const data = await res.json();
+          if (data && data.state) {
+            state = Object.assign(defaultState(), data.state);
+            state.updatedAt = Number(data.updatedAt) || 0;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.removeItem(DIRTY_KEY);
+            init();
+            setSaveStatus("Atualizado do servidor ✓ " + fmtTimeNow());
+          }
+        } else {
+          setSaveStatus("Offline · sync pendente");
+        }
+      } catch {
+        setSaveStatus("Offline · sync pendente");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function syncFromServer() {
+      if (!IS_HTTP || isSyncing) return;
+      isSyncing = true;
+      try {
+        const res = await fetch("./api/state", { cache: "no-store" });
+        if (!res.ok) {
+          setSaveStatus(localStorage.getItem(DIRTY_KEY) === "1" ? "Offline · sync pendente" : "Offline · modo cache");
+          return;
+        }
+        const data = await res.json();
+        const remoteTs = Number(data && data.updatedAt) || 0;
+        const localTs = Number(state.updatedAt) || 0;
+        const isDirty = localStorage.getItem(DIRTY_KEY) === "1";
+
+        if (data && data.exists && data.state && remoteTs > localTs) {
+          state = Object.assign(defaultState(), data.state);
+          state.updatedAt = remoteTs;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.removeItem(DIRTY_KEY);
+          init();
+          setSaveStatus("Sincronizado ✓ " + fmtTimeNow());
+        } else if (isDirty || localTs > remoteTs) {
+          isSyncing = false;
+          await syncToServer(false);
+          return;
+        } else {
+          localStorage.removeItem(DIRTY_KEY);
+          setSaveStatus("Sincronizado ✓ " + fmtTimeNow());
+        }
+      } catch {
+        setSaveStatus(localStorage.getItem(DIRTY_KEY) === "1" ? "Offline · sync pendente" : "Offline · modo cache");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function initSync() {
+      if (!IS_HTTP) return;
+      const btn = document.getElementById("btnSyncNow");
+      if (btn) {
+        btn.style.display = "flex";
+        btn.addEventListener("click", () => {
+          setSaveStatus("Sincronizando…");
+          syncFromServer();
+        });
+      }
+      window.addEventListener("online", () => syncFromServer());
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncFromServer();
+      });
+      syncFromServer();
+    }
+
+    function saveState(opts = {}) {
+      try {
+        state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (IS_HTTP) {
+          localStorage.setItem(DIRTY_KEY, "1");
+          setSaveStatus("Salvando…");
+          scheduleSyncPush(Boolean(opts && opts.force));
+        } else {
+          setSaveStatus("Salvo localmente às " + fmtTimeNow());
+        }
+      } catch { }
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function applyTheme() {
+      const theme = state.theme || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0f172a" : "#f1f5f9");
+    }
+
+    function initPwa() {
+      let deferredPrompt = null;
+      const btnInstall = document.getElementById("btnInstallPwa");
+      const statusEl = document.getElementById("saveStatus");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btnInstall) btnInstall.style.display = "flex";
+      });
+
+      if (btnInstall) {
+        btnInstall.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === "accepted") {
+            btnInstall.style.display = "none";
+          }
+        });
+      }
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        if (btnInstall) btnInstall.style.display = "none";
+        if (statusEl) statusEl.textContent = "App instalado (PWA)";
+      });
+
+      if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    }
+
+    function bindNav() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      });
+    }
+
+    function renderOverview() {
+      // Tracks progress
+      let tTotal = 0, tDone = 0;
+      const barsEl = document.getElementById("overviewTrackBars");
+      barsEl.innerHTML = TRACKS.map(t => {
+        const total = t.topics.length + t.courses.length;
+        let done = 0;
+        t.topics.forEach((_, idx) => { if (state.trackChecks[`${t.id}_t_${idx}`]) done++; });
+        t.courses.forEach(c => { if (state.trackChecks[c.id]) done++; });
+        tTotal += total; tDone += done;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const pCls = t.color === "emerald" ? "emerald" : (t.color === "violet" ? "violet" : "");
+        return `
+      <div class="card" style="cursor:pointer; padding:12px 14px;" onclick="jumpToTrack('${t.id}')">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <strong style="font-size:13px;">${t.id} · ${esc(t.hours)}h</strong>
+          <span class="badge b-slate">${pct}%</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-soft); margin-bottom:8px;">${esc(t.name)}</div>
+        <div class="progress ${pCls}"><span style="width:${pct}%"></span></div>
+      </div>`;
+      }).join("");
+
+      const tPct = tTotal ? Math.round((tDone / tTotal) * 100) : 0;
+      document.getElementById("kpiTracksPct").textContent = tPct + "%";
+      document.getElementById("kpiTracksBar").style.width = tPct + "%";
+      document.getElementById("kpiTracksMeta").textContent = `${tDone} / ${tTotal} tópicos e cursos`;
+
+      // Projects
+      const mainProjs = PROJECTS.filter(p => p.id !== "V1");
+      const projFin = mainProjs.filter(p => state.projStatus[p.id] === "Finalizado").length;
+      let dodDone = 0, dodTot = 0;
+      mainProjs.forEach(p => {
+        dodTot += p.dod.length;
+        p.dod.forEach((_, i) => { if (state.projDod[`${p.id}_${i}`]) dodDone++; });
+      });
+      document.getElementById("kpiProjVal").textContent = `${projFin} / 5`;
+      document.getElementById("kpiProjBar").style.width = Math.round((dodDone / dodTot) * 100) + "%";
+      document.getElementById("kpiProjMeta").textContent = `${dodDone} / ${dodTot} critérios DoD atingidos`;
+
+      // Mastery
+      const mTot = MASTERIES.length * 4;
+      let mDone = 0;
+      MASTERIES.forEach((_, idx) => {
+        for (let lvl = 1; lvl <= 4; lvl++) if (state.masteryChecks[`m_${idx}_${lvl}`]) mDone++;
+      });
+      const mPct = Math.round((mDone / mTot) * 100);
+      document.getElementById("kpiMastPct").textContent = mPct + "%";
+      document.getElementById("kpiMastBar").style.width = mPct + "%";
+      document.getElementById("kpiMastMeta").textContent = `${mDone} / ${mTot} checkboxes (N1–N4)`;
+
+      // Hours (logs excluding Estácio + monthlyReal fallback max info)
+      const logTech = state.logs.filter(l => !String(l.track).startsWith("Estácio")).reduce((a, b) => a + Number(b.hours || 0), 0);
+      const monthSum = Object.values(state.monthlyReal).reduce((a, b) => a + Number(b || 0), 0);
+      const displayHrs = Math.max(logTech, monthSum);
+      const hPct = Math.min(100, Math.round((displayHrs / 400) * 100));
+      document.getElementById("kpiHoursVal").textContent = `${displayHrs.toFixed(1).replace(/\.0$/, "")}h`;
+      document.getElementById("kpiHoursBar").style.width = hPct + "%";
+      document.getElementById("kpiHoursMeta").textContent = `Meta: 400h (${hPct}%) · Registro: ${logTech.toFixed(1)}h`;
+    }
+
+    window.jumpToTrack = function (id) {
+      activeTrackFilter = id;
+      document.querySelector('[data-tab="tracks"]').click();
+      renderTracks();
+    };
+
+    function renderTracks() {
+      const chipsEl = document.getElementById("trackFilterChips");
+      const allIds = ["ALL", ...TRACKS.map(t => t.id)];
+      chipsEl.innerHTML = allIds.map(id => `<button class="chip ${activeTrackFilter === id ? "active" : ""}" data-tid="${id}">${id === "ALL" ? "Todas" : id}</button>`).join("");
+      chipsEl.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => { activeTrackFilter = btn.dataset.tid; renderTracks(); });
+      });
+
+      const q = (document.getElementById("trackSearch").value || "").toLowerCase().trim();
+      const container = document.getElementById("tracksContainer");
+      const filtered = TRACKS.filter(t => activeTrackFilter === "ALL" || t.id === activeTrackFilter);
+
+      container.innerHTML = filtered.map(t => {
+        const topicsMatch = t.topics.map((tp, idx) => ({ tp, idx })).filter(({ tp }) => !q || tp[0].toLowerCase().includes(q) || t.name.toLowerCase().includes(q));
+        const coursesMatch = t.courses.filter(c => !q || c.name.toLowerCase().includes(q) || c.mods.toLowerCase().includes(q) || t.name.toLowerCase().includes(q));
+        if (q && !topicsMatch.length && !coursesMatch.length) return "";
+
+        const total = t.topics.length + t.courses.length;
+        let done = 0;
+        t.topics.forEach((_, idx) => { if (state.trackChecks[`${t.id}_t_${idx}`]) done++; });
+        t.courses.forEach(c => { if (state.trackChecks[c.id]) done++; });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        return `
+      <div class="track-card">
+        <div class="track-head">
+          <div class="track-title-row">
+            <span class="pill-id ${t.color}">${t.id}</span>
+            <div>
+              <div style="font-size:15.5px; font-weight:800;">${esc(t.name)}</div>
+              <div style="font-size:12px; color:var(--text-soft);">Prioridade: <strong>${esc(t.priority)}</strong> · ${t.hours}h (${t.pct}%)</div>
+            </div>
+          </div>
+          <div style="min-width:160px;">
+            <div style="font-size:11.5px; text-align:right; color:var(--text-soft); margin-bottom:4px;">${done}/${total} (${pct}%)</div>
+            <div class="progress ${t.color === "emerald" ? "emerald" : (t.color === "violet" ? "violet" : "")}"><span style="width:${pct}%"></span></div>
+          </div>
+        </div>
+        <div class="track-body">
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+            <span class="badge b-green">Preservar/Rever</span> ${esc(t.keep)} &nbsp;&nbsp;
+            <span class="badge b-red">Fora em 2027</span> ${esc(t.cut)}
+          </div>
+          <div class="track-cols">
+            <div>
+              <div class="kpi-label" style="margin-bottom:6px;">Tópicos &amp; Nível Exigido</div>
+              <div class="check-list">
+                ${topicsMatch.map(({ tp, idx }) => {
+          const key = `${t.id}_t_${idx}`;
+          const checked = !!state.trackChecks[key];
+          return `<label class="check-item ${checked ? "done" : ""}">
+                    <input type="checkbox" data-tcheck="${key}" ${checked ? "checked" : ""}>
+                    <span class="ci-text">${esc(tp[0])}</span>
+                    <span class="badge b-indigo">${esc(tp[1])}</span>
+                  </label>`;
+        }).join("")}
+              </div>
+            </div>
+            <div>
+              <div class="kpi-label" style="margin-bottom:6px;">Cursos Gratuitos &amp; Módulos Exatos</div>
+              <div class="check-list">
+                ${coursesMatch.map(c => {
+          const checked = !!state.trackChecks[c.id];
+          return `<label class="check-item ${checked ? "done" : ""}">
+                    <input type="checkbox" data-tcheck="${c.id}" ${checked ? "checked" : ""}>
+                    <span class="ci-text">
+                      <span class="badge ${c.bCls}">${esc(c.badge)}</span>
+                      <strong>${esc(c.name)}</strong> · <a href="${esc(c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Abrir ↗</a>
+                      <div style="font-size:12px; color:var(--text-soft); margin-top:2px;">${esc(c.mods)}</div>
+                    </span>
+                  </label>`;
+        }).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      }).join("") || `<div class="card">Nenhum item encontrado para "${esc(q)}".</div>`;
+
+      container.querySelectorAll("[data-tcheck]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          state.trackChecks[inp.dataset.tcheck] = inp.checked;
+          saveState();
+          renderTracks();
+          renderOverview();
+        });
+      });
+    }
+
+    function renderSchedule() {
+      let realSum = 0;
+      const tbody = document.getElementById("monthlyTbody");
+      tbody.innerHTML = MONTHLY.map(row => {
+        const val = state.monthlyReal[row.m] ?? "";
+        const num = Number(val || 0);
+        realSum += num;
+        const pct = row.tot ? Math.min(100, Math.round((num / row.tot) * 100)) : 0;
+        return `<tr>
+      <td><strong>${row.m}</strong></td>
+      <td><span class="badge b-slate">${esc(row.mode)}</span></td>
+      <td class="num-col">${row.t1 || "—"}</td><td class="num-col">${row.t2 || "—"}</td><td class="num-col">${row.t3 || "—"}</td>
+      <td class="num-col">${row.t4 || "—"}</td><td class="num-col">${row.t5 || "—"}</td><td class="num-col">${row.t6 || "—"}</td>
+      <td class="num-col">${row.t7 || "—"}</td><td class="num-col">${row.c || "—"}</td>
+      <td class="num-col"><strong>${row.tot}h</strong></td>
+      <td class="ctr"><input type="number" class="input" data-mreal="${row.m}" value="${esc(val)}" min="0" max="120" step="0.5" placeholder="0" style="width:62px; padding:4px 6px; text-align:right;"></td>
+      <td><div class="progress"><span style="width:${pct}%"></span></div><div style="font-size:10.5px; color:var(--text-soft);">${pct}%</div></td>
+      <td style="font-size:12px;">${esc(row.goal)}</td>
+    </tr>`;
+      }).join("");
+      document.getElementById("monthlySumBadge").textContent = `Planejado: 400h · Real: ${realSum.toFixed(1).replace(/\.0$/, "")}h`;
+
+      tbody.querySelectorAll("[data-mreal]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.monthlyReal[inp.dataset.mreal] = inp.value;
+          saveState();
+          const s = Object.values(state.monthlyReal).reduce((a, b) => a + Number(b || 0), 0);
+          document.getElementById("monthlySumBadge").textContent = `Planejado: 400h · Real: ${s.toFixed(1).replace(/\.0$/, "")}h`;
+          const row = MONTHLY.find(r => r.m === inp.dataset.mreal);
+          const pct = row && row.tot ? Math.min(100, Math.round((Number(inp.value || 0) / row.tot) * 100)) : 0;
+          const cell = inp.closest("tr").querySelector(".progress span");
+          const txt = inp.closest("tr").querySelector(".progress + div");
+          if (cell) cell.style.width = pct + "%";
+          if (txt) txt.textContent = pct + "%";
+          renderOverview();
+        });
+      });
+
+      renderWeeklyMode();
+    }
+
+    function renderWeeklyMode() {
+      document.querySelectorAll("[data-mode]").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === activeWeeklyMode);
+        b.onclick = () => { activeWeeklyMode = b.dataset.mode; renderWeeklyMode(); };
+      });
+      const m = WEEKLY_MODES[activeWeeklyMode];
+      document.getElementById("weeklyModeBox").innerHTML = `
+    <div style="font-size:12.5px; font-weight:700; margin-bottom:8px; color:var(--primary);">${esc(m.title)}</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dia</th><th>Janela relativa</th><th>Foco único</th></tr></thead>
+      <tbody>${m.rows.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projectsContainer");
+      container.innerHTML = PROJECTS.map((p, idx) => {
+        const status = state.projStatus[p.id] || "Backlog";
+        const hrs = state.projHours[p.id] ?? "";
+        const link = state.projLinks[p.id] ?? "";
+        const dodDone = p.dod.filter((_, i) => state.projDod[`${p.id}_${i}`]).length;
+        const isOpen = idx === 0;
+        const stColor = status === "Finalizado" ? "b-green" : (status === "Em andamento" ? "b-blue" : "b-slate");
+        return `
+      <div class="proj-card ${isOpen ? "open" : ""}" id="pcard-${p.id}">
+        <div class="proj-head" onclick="toggleProj('${p.id}', event)">
+          <div class="track-title-row">
+            <span class="pill-id ${p.color}">${p.id}</span>
+            <div>
+              <div style="font-size:15px; font-weight:800;">${esc(p.name)}</div>
+              <div style="font-size:12px; color:var(--text-soft);">${esc(p.when)} · DoD: <strong>${dodDone}/${p.dod.length}</strong></div>
+            </div>
+          </div>
+          <div class="proj-controls" onclick="event.stopPropagation()">
+            <span class="badge ${stColor}">${esc(status)}</span>
+            <select data-pstatus="${p.id}" style="padding:4px 8px; font-size:12px;">
+              ${["Backlog", "Em andamento", "Finalizado", "Congelado"].map(s => `<option value="${s}" ${status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <input type="number" class="input" data-phrs="${p.id}" value="${esc(hrs)}" placeholder="Hrs reais" step="0.5" min="0" style="width:82px; padding:4px 7px; font-size:12px;">
+            <span style="font-size:12px; color:var(--text-soft);">▾</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-grid">
+            <div class="kv-box"><strong class="lbl">Objetivo de Aprendizagem</strong>${esc(p.obj)}</div>
+            <div class="kv-box"><strong class="lbl">Requisitos Técnicos</strong>${esc(p.req)}</div>
+            <div class="kv-box"><strong class="lbl">Pré-requisitos</strong>${esc(p.pre)}</div>
+            <div class="kv-box"><strong class="lbl">Etapas de Implementação</strong>${esc(p.steps)}</div>
+            <div class="kv-box"><strong class="lbl">Testes</strong>${esc(p.tests)}</div>
+            <div class="kv-box"><strong class="lbl">Documentação (README, ADRs, C4)</strong>${esc(p.docs)}</div>
+            <div class="kv-box"><strong class="lbl">Publicação no GitHub</strong>${esc(p.gh)}<div style="margin-top:6px;"><input type="url" class="input" data-plink="${p.id}" value="${esc(link)}" placeholder="https://github.com/seu-usuario/repo" style="width:100%; font-size:12px; padding:5px 8px;"></div></div>
+            <div class="kv-box"><strong class="lbl">Decisões Arquiteturais (Trade-offs)</strong>${esc(p.trade)}</div>
+          </div>
+          <div class="kpi-label" style="margin-bottom:6px;">Critérios Objetivos de Conclusão (DoD)</div>
+          <div class="check-list">
+            ${p.dod.map((d, i) => {
+          const k = `${p.id}_${i}`;
+          const ck = !!state.projDod[k];
+          return `<label class="check-item ${ck ? "done" : ""}">
+                <input type="checkbox" data-pdod="${k}" ${ck ? "checked" : ""}>
+                <span class="ci-text">${esc(d)}</span>
+              </label>`;
+        }).join("")}
+          </div>
+        </div>
+      </div>`;
+      }).join("");
+
+      container.querySelectorAll("[data-pstatus]").forEach(sel => sel.addEventListener("change", () => {
+        state.projStatus[sel.dataset.pstatus] = sel.value; saveState(); renderProjects(); renderOverview();
+      }));
+      container.querySelectorAll("[data-phrs]").forEach(inp => inp.addEventListener("input", () => {
+        state.projHours[inp.dataset.phrs] = inp.value; saveState();
+      }));
+      container.querySelectorAll("[data-plink]").forEach(inp => inp.addEventListener("input", () => {
+        state.projLinks[inp.dataset.plink] = inp.value; saveState();
+      }));
+      container.querySelectorAll("[data-pdod]").forEach(inp => inp.addEventListener("change", () => {
+        state.projDod[inp.dataset.pdod] = inp.checked; saveState();
+        const pid = inp.dataset.pdod.split("_")[0];
+        const p = PROJECTS.find(x => x.id === pid);
+        const done = p.dod.filter((_, i) => state.projDod[`${pid}_${i}`]).length;
+        inp.closest(".check-item").classList.toggle("done", inp.checked);
+        const meta = document.querySelector(`#pcard-${pid} .proj-head strong`);
+        if (meta) meta.textContent = `${done}/${p.dod.length}`;
+        renderOverview();
+      }));
+    }
+
+    window.toggleProj = function (id) {
+      document.getElementById("pcard-" + id).classList.toggle("open");
+    };
+
+    function renderInterviews() {
+      document.getElementById("starNotes").value = state.starNotes || "";
+      document.getElementById("starNotes").oninput = (e) => { state.starNotes = e.target.value; saveState(); };
+
+      document.getElementById("readinessChecklist").innerHTML = READINESS.map((txt, i) => {
+        const ck = !!state.readiness[i];
+        return `<label class="check-item ${ck ? "done" : ""}">
+      <input type="checkbox" data-rd="${i}" ${ck ? "checked" : ""}>
+      <span class="ci-text">${esc(txt)}</span>
+    </label>`;
+      }).join("");
+      document.querySelectorAll("[data-rd]").forEach(inp => inp.onchange = () => {
+        state.readiness[inp.dataset.rd] = inp.checked; saveState(); renderInterviews();
+      });
+
+      document.getElementById("pillarsTableWrap").innerHTML = `
+    <table>
+      <thead><tr><th>Pilar</th><th>Frequência</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead>
+      <tbody>${PILLARS.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join("")}</tbody>
+    </table>`;
+
+      document.getElementById("interviewSourcesList").innerHTML = INTERVIEW_SOURCES.map(s => {
+        const ck = !!state.interviewSources[s.id];
+        return `<label class="check-item ${ck ? "done" : ""}">
+      <input type="checkbox" data-is="${s.id}" ${ck ? "checked" : ""}>
+      <span class="ci-text">${esc(s.text)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Abrir ↗</a></span>
+    </label>`;
+      }).join("");
+      document.querySelectorAll("[data-is]").forEach(inp => inp.onchange = () => {
+        state.interviewSources[inp.dataset.is] = inp.checked; saveState(); renderInterviews();
+      });
+    }
+
+    function renderMastery() {
+      const filters = ["ALL", "T1", "T2", "T3", "T4", "T5", "T6", "T7"];
+      const chipsEl = document.getElementById("masteryFilterChips");
+      chipsEl.innerHTML = filters.map(f => `<button class="chip ${activeMasteryFilter === f ? "active" : ""}" data-mf="${f}">${f === "ALL" ? "Todas" : f}</button>`).join("");
+      chipsEl.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeMasteryFilter = b.dataset.mf; renderMastery(); });
+
+      let totalChecked = 0;
+      MASTERIES.forEach((_, idx) => { for (let l = 1; l <= 4; l++) if (state.masteryChecks[`m_${idx}_${l}`]) totalChecked++; });
+      document.getElementById("masteryCounterBadge").textContent = `${totalChecked} / ${MASTERIES.length * 4} checkboxes`;
+
+      const rows = MASTERIES.map((m, idx) => ({ m, idx })).filter(({ m }) => activeMasteryFilter === "ALL" || m[0] === activeMasteryFilter);
+      const tbody = document.getElementById("masteryTbody");
+      tbody.innerHTML = rows.map(({ m, idx }) => {
+        const ev = state.masteryEvid[idx] ?? "";
+        return `
+      <tr>
+        <td><span class="badge b-blue">${m[0]}</span></td>
+        <td><strong>${esc(m[1])}</strong></td>
+        ${[1, 2, 3, 4].map(l => `<td class="ctr"><input type="checkbox" data-mc="m_${idx}_${l}" ${state.masteryChecks[`m_${idx}_${l}`] ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--violet);cursor:pointer;"></td>`).join("")}
+        <td><input type="text" class="input" data-me="${idx}" value="${esc(ev)}" placeholder="PR / teste / ADR / data" style="width:100%; min-width:150px; padding:4px 7px; font-size:12px;"></td>
+        <td class="ctr"><button class="btn-ghost" onclick="toggleCrit(${idx})">Critérios</button></td>
+      </tr>
+      <tr id="crit-${idx}" style="display:none;">
+        <td colspan="8" style="padding:0;">
+          <div class="crit-detail">
+            <div><strong style="color:var(--primary)">N1 · Conceito</strong><br>${esc(m[2])}</div>
+            <div><strong style="color:var(--emerald)">N2 · Implementar</strong><br>${esc(m[3])}</div>
+            <div><strong style="color:var(--indigo)">N3 · Profissional</strong><br>${esc(m[4])}</div>
+            <div><strong style="color:var(--violet)">N4 · Entrevista</strong><br>${esc(m[5])}</div>
+          </div>
+        </td>
+      </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll("[data-mc]").forEach(inp => inp.onchange = () => {
+        state.masteryChecks[inp.dataset.mc] = inp.checked; saveState();
+        let tc = 0; MASTERIES.forEach((_, idx) => { for (let l = 1; l <= 4; l++) if (state.masteryChecks[`m_${idx}_${l}`]) tc++; });
+        document.getElementById("masteryCounterBadge").textContent = `${tc} / ${MASTERIES.length * 4} checkboxes`;
+        renderOverview();
+      });
+      tbody.querySelectorAll("[data-me]").forEach(inp => inp.oninput = () => {
+        state.masteryEvid[inp.dataset.me] = inp.value; saveState();
+      });
+    }
+
+    window.toggleCrit = function (idx) {
+      const tr = document.getElementById("crit-" + idx);
+      tr.style.display = tr.style.display === "none" ? "table-row" : "none";
+    };
+
+    function renderTracker() {
+      const dateInp = document.getElementById("logDate");
+      if (!dateInp.value) dateInp.value = new Date().toISOString().slice(0, 10);
+
+      const totalHrs = state.logs.reduce((a, b) => a + Number(b.hours || 0), 0);
+      document.getElementById("logTotalBadge").textContent = `Total lançado: ${totalHrs.toFixed(1).replace(/\.0$/, "")}h`;
+
+      const tbody = document.getElementById("logTbody");
+      tbody.innerHTML = state.logs.length ? state.logs.map((l, i) => `
+    <tr>
+      <td>${esc(l.date)}</td>
+      <td><span class="badge b-blue">${esc(l.track)}</span></td>
+      <td class="num-col"><strong>${Number(l.hours).toFixed(2).replace(/\.00$/, "")}h</strong></td>
+      <td class="ctr">${l.noAI ? '<span class="badge b-green">Sim</span>' : '<span class="badge b-slate">Não</span>'}</td>
+      <td>${esc(l.note)}</td>
+      <td class="ctr"><button class="btn-ghost" onclick="removeLog(${i})">✕</button></td>
+    </tr>`).join("") : `<tr><td colspan="6" style="color:var(--text-soft); text-align:center; padding:16px;">Nenhuma sessão lançada ainda. Use o formulário acima para registrar seu progresso!</td></tr>`;
+
+      document.getElementById("selfDiagList").innerHTML = SELF_DIAG.map((q, i) => {
+        const ck = !!state.selfDiag[i];
+        return `<label class="check-item ${ck ? "done" : ""}">
+      <input type="checkbox" data-sd="${i}" ${ck ? "checked" : ""}>
+      <span class="ci-text">${esc(q)}</span>
+    </label>`;
+      }).join("");
+      document.querySelectorAll("[data-sd]").forEach(inp => inp.onchange = () => {
+        state.selfDiag[inp.dataset.sd] = inp.checked; saveState(); renderTracker();
+      });
+
+      document.getElementById("kpisTableWrap").innerHTML = `
+    <table>
+      <thead><tr><th>Indicador</th><th class="num-col">Meta</th><th class="ctr">Real</th><th style="min-width:90px">Status</th></tr></thead>
+      <tbody>
+        ${KPIS.map(k => {
+        const v = state.kpis[k.id] ?? "";
+        const n = Number(v || 0);
+        const pct = k.invert ? (n <= k.target ? 100 : 0) : Math.min(100, Math.round((n / k.target) * 100));
+        const ok = k.invert ? (v !== "" && n <= k.target) : (n >= k.target);
+        return `<tr>
+            <td><strong>${esc(k.label)}</strong></td>
+            <td class="num-col">${k.invert ? "≤ " : "≥ "}${k.unit === "R$" ? "R$ " : ""}${k.target}${k.unit === "%" ? "%" : ""}</td>
+            <td class="ctr"><input type="number" class="input" data-kpi="${k.id}" value="${esc(v)}" min="0" step="1" placeholder="0" style="width:66px; padding:3px 6px; text-align:right; font-size:12px;"></td>
+            <td><div class="progress ${ok ? "emerald" : (k.invert && n > k.target ? "amber" : "")}"><span style="width:${pct}%"></span></div></td>
+          </tr>`;
+      }).join("")}
+      </tbody>
+    </table>`;
+      document.querySelectorAll("[data-kpi]").forEach(inp => inp.oninput = () => {
+        state.kpis[inp.dataset.kpi] = inp.value; saveState();
+        const k = KPIS.find(x => x.id === inp.dataset.kpi);
+        const n = Number(inp.value || 0);
+        const pct = k.invert ? (n <= k.target ? 100 : 0) : Math.min(100, Math.round((n / k.target) * 100));
+        const bar = inp.closest("tr").querySelector(".progress span");
+        if (bar) bar.style.width = pct + "%";
+      });
+    }
+
+    window.removeLog = function (i) {
+      state.logs.splice(i, 1); saveState(); renderTracker(); renderOverview();
+    };
+
+    document.getElementById("logForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.logs.unshift({
+        date: document.getElementById("logDate").value,
+        track: document.getElementById("logTrack").value,
+        hours: Number(document.getElementById("logHours").value),
+        noAI: document.getElementById("logNoAI").checked,
+        note: document.getElementById("logNote").value.trim()
+      });
+      document.getElementById("logNote").value = "";
+      saveState(); renderTracker(); renderOverview();
+    });
+
+    document.getElementById("trackSearch").addEventListener("input", renderTracks);
+
+    document.getElementById("btnTheme").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(); saveState();
+    };
+
+    document.getElementById("btnExport").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "backup_plano_ai_engineer_2027.json"; a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
+    document.getElementById("fileImport").onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = Object.assign(defaultState(), JSON.parse(r.result));
+          applyTheme(); saveState({ force: true }); init();
+          alert("Backup importado com sucesso!");
+        } catch { alert("Arquivo JSON inválido."); }
+      };
+      r.readAsText(f);
+    };
+
+    document.getElementById("btnReset").onclick = () => {
+      if (!confirm("Apagar todo o progresso salvo neste navegador?")) return;
+      const keepTheme = state.theme;
+      state = defaultState(); state.theme = keepTheme;
+      saveState({ force: true }); init();
+    };
+
+    function init() {
+      applyTheme();
+      renderOverview();
+      renderTracks();
+      renderSchedule();
+      renderProjects();
+      renderInterviews();
+      renderMastery();
+      renderTracker();
+    }
+
+    bindNav();
+    initPwa();
+    init();
+    initSync();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#2563eb" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background full bleed (maskable-safe) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+  <rect x="0" y="0" width="512" height="512" fill="url(#glow)"/>
+
+  <!-- Subtle inner rounded frame within safe zone -->
+  <rect x="52" y="52" width="408" height="408" rx="76" ry="76"
+        fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="5"/>
+
+  <!-- Minimal neural network nodes (top-right / bottom-left motif) -->
+  <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="3" fill="none">
+    <line x1="126" y1="146" x2="188" y2="118"/>
+    <line x1="188" y1="118" x2="256" y2="142"/>
+    <line x1="330" y1="124" x2="386" y2="152"/>
+    <line x1="128" y1="382" x2="186" y2="404"/>
+    <line x1="332" y1="402" x2="386" y2="376"/>
+  </g>
+  <g fill="#38bdf8" fill-opacity="0.72">
+    <circle cx="126" cy="146" r="6"/>
+    <circle cx="188" cy="118" r="7"/>
+    <circle cx="256" cy="142" r="5"/>
+    <circle cx="330" cy="124" r="6"/>
+    <circle cx="386" cy="152" r="7"/>
+    <circle cx="128" cy="382" r="6"/>
+    <circle cx="186" cy="404" r="5"/>
+    <circle cx="332" cy="402" r="6"/>
+    <circle cx="386" cy="376" r="6"/>
+  </g>
+
+  <!-- Main geometric emblem: AI -->
+  <text x="256" y="294" text-anchor="middle"
+        font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif"
+        font-size="184" font-weight="900" letter-spacing="-6" fill="#ffffff">A<tspan fill="url(#accent)">I</tspan></text>
+
+  <!-- Badge 2027 -->
+  <rect x="172" y="330" width="168" height="50" rx="25" ry="25"
+        fill="#0b1120" fill-opacity="0.75" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2.5"/>
+  <text x="256" y="365" text-anchor="middle"
+        font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif"
+        font-size="28" font-weight="800" letter-spacing="5" fill="#7dd3fc">2027</text>
+</svg>
